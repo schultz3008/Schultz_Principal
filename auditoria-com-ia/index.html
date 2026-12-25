@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria jurídica com IA</title>
+<meta name="description" content="Como automatizar uma auditoria jurídica com IA sem tirar a pessoa do comando: regra em código, IA onde precisa interpretar e revisão humana registrada.">
+<link rel="canonical" href="https://caioschultz.com.br/auditoria-com-ia/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Auditoria jurídica com IA, com uma pessoa no comando">
+<meta property="og:description" content="Regra de negócio em código, IA só onde precisa interpretar e revisão humana como resultado, não como erro.">
+<meta property="og:url" content="https://caioschultz.com.br/auditoria-com-ia/">
+<meta property="og:locale" content="pt_BR">
+<meta name="author" content="Caio Schultz">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0e3a4a">
+<meta property="og:site_name" content="Caio Schultz">
+<meta property="og:image" content="https://caioschultz.com.br/assets/og/auditoria-com-ia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Auditoria jurídica com IA, com uma pessoa no comando">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* abertura */
+.top{background:var(--field);color:var(--on)}
+.top .crumb{color:var(--onsoft);font-size:15px;margin-bottom:16px}
+.top .crumb a{color:var(--on)}
+.top h1{max-width:20ch}
+.top .sum{margin-top:20px;font-size:clamp(18px,1.7vw,21px);color:var(--on);max-width:62ch}
+.top .meta{margin-top:16px;color:var(--onsoft);font-size:15px;max-width:70ch}
+
+/* diagrama */
+.flowband{background:var(--field2);color:var(--on);padding-block:clamp(28px,4vw,48px)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+.st{background:#ffffff12;border:1px solid #ffffff24;border-radius:18px;padding:18px;position:relative}
+.st b{display:block;font:700 18px Archivo,sans-serif}
+.st p{color:var(--onsoft);font-size:15px;margin-top:6px}
+.st .out{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.st .out span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffff1f}
+.st .out span.r{background:var(--coral);color:#1a0904}
+.st:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:2.5px solid var(--coral);border-right:2.5px solid var(--coral);transform:translateY(-50%) rotate(45deg)}
+.st.p{background:var(--on);color:#10171c;border-color:var(--on)}
+.st.p p{color:#3d4a52}
+.st.p .out span{background:#dbe8ec}
+.legend{margin-top:16px;color:var(--onsoft);font-size:15px;max-width:80ch}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.st:not(:last-child)::after{right:auto;left:28px;top:auto;bottom:-12px;transform:rotate(135deg)}}
+
+/* corpo */
+.body .wrap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:88px;display:grid;gap:2px;font-size:15px}
+.toc a{text-decoration:none;color:var(--soft);padding:8px 10px;border-radius:8px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink);border-left-color:var(--coral)}
+@media(max-width:900px){.body .wrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.toc a{flex:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap}}
+article{max-width:72ch}
+article section{padding-block:22px;border-top:1px solid var(--line)}
+article section:first-child{border-top:0;padding-top:0}
+article h2{margin-bottom:14px}
+article p+p,article p+ul,article ul+p{margin-top:12px}
+article p,article li{color:var(--soft)}
+article strong{color:var(--ink)}
+article ul{padding-left:20px;margin:0}
+article li{margin:6px 0}
+.n{display:inline-block;font:800 15px Archivo,sans-serif;color:var(--coral-ink);margin-bottom:6px}
+.ex{margin-top:14px;background:var(--mist);border-radius:14px;padding:16px 18px;font-size:16px}
+.ex b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.ex p{color:var(--soft)}
+
+/* medir */
+.measure{background:var(--mist)}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.m{background:var(--bg);border-radius:16px;padding:20px}
+.m b{display:block;font:700 18px Archivo,sans-serif}
+.m p{color:var(--soft);margin-top:6px;font-size:15px}
+.measure .lead{color:var(--soft);max-width:66ch;margin-top:12px}
+
+/* checklist */
+.check ol{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;counter-reset:q}
+@media(max-width:820px){.check ol{grid-template-columns:minmax(0,1fr)}}
+.check li{counter-increment:q;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);color:var(--soft)}
+.check li::before{content:counter(q);width:32px;height:32px;border-radius:50%;background:var(--field);color:var(--on);display:grid;place-items:center;font:700 15px Archivo,sans-serif}
+.check li strong{color:var(--ink)}
+
+.talk{background:var(--field);color:var(--on)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.talk p{color:var(--onsoft);margin-top:12px;max-width:56ch}
+.talk .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.talk .btn:not(.pri){color:var(--on)}
+@media(max-width:820px){.talk .wrap{grid-template-columns:minmax(0,1fr)}.talk .cta{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><i>CS</i>Caio Schultz</a>
+    <nav aria-label="Navegação">
+      <a href="../">Início</a>
+      <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band top">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Início</a> · Método</p>
+    <h1>Auditoria jurídica com IA, com uma pessoa no comando</h1>
+    <p class="sum">A IA não deve decidir sozinha o que mexe com dinheiro ou com processo. No meu método, a regra de negócio decide os casos claros, a IA entra só para ler o que a regra não consegue ler, e tudo o que continua incerto vai para uma pessoa, com o motivo anotado.</p>
+    <p class="meta">Por Caio Schultz. É o jeito como construo automações de auditoria para operação jurídica. O texto não traz dados, nomes ou números de nenhuma empresa.</p>
+  </div>
+</section>
+
+<section class="flowband" aria-label="Fluxo de uma auditoria com IA e revisão humana">
+  <div class="wrap">
+    <div class="flow">
+      <div class="st"><b>Regras em código</b><p>Decide o que é claro, sempre do mesmo jeito.</p><div class="out"><span>Aprova</span><span>Rejeita</span><span class="r">Revisão</span></div></div>
+      <div class="st"><b>IA lê o documento</b><p>Só nos casos em revisão em que falta ler um comprovante ou um texto.</p><div class="out"><span>Resolve com evidência</span><span class="r">Continua em revisão</span></div></div>
+      <div class="st p"><b>Pessoa decide</b><p>Recebe o caso já com o motivo e o que foi tentado.</p><div class="out"><span>Aprova</span><span>Rejeita</span></div></div>
+      <div class="st"><b>Registro e ação</b><p>Cada decisão guarda a origem e a hora. Ação externa só com confirmação escrita.</p><div class="out"><span>Regra</span><span>IA</span><span>Pessoa</span></div></div>
+    </div>
+    <p class="legend">Os casos andam da esquerda para a direita só enquanto continuam incertos. A maioria termina na primeira etapa, e é isso que libera o time para olhar o que importa.</p>
+  </div>
+</section>
+
+<section class="band body">
+  <div class="wrap">
+    <nav class="toc" aria-label="Seções do texto">
+      <a href="#processo">Processo antes da ferramenta</a>
+      <a href="#regras">Regra vira código</a>
+      <a href="#revisao">Revisão é resultado</a>
+      <a href="#ia">IA lê, não chuta</a>
+      <a href="#travas">Ninguém apaga decisão mais forte</a>
+      <a href="#origem">Toda decisão tem origem</a>
+      <a href="#confirmar">Ação externa pede confirmação</a>
+      <a href="#medir">Como medir</a>
+      <a href="#perguntas">Antes de começar</a>
+    </nav>
+
+    <article>
+      <section id="processo">
+        <span class="n">1</span>
+        <h2>Comece pelo processo, não pela ferramenta</h2>
+        <p>Antes de qualquer linha de código, mapeio como a auditoria acontece hoje: quem confere, o que confere, onde o caso para e onde volta. Quase sempre aparece retrabalho que nenhuma IA resolve, como a mesma informação conferida duas vezes ou um documento pedido de novo porque ninguém anotou que já chegou.</p>
+        <p>Esse é o trabalho de <strong>Lean Six Sigma</strong>: tirar o desperdício e achar a causa antes de automatizar. Automatizar um processo ruim só faz o erro acontecer mais rápido.</p>
+        <p>O resultado dessa etapa é uma lista que separa <strong>o que é regra</strong> (dá para escrever como "se isto, então aquilo") do <strong>que é julgamento</strong> (precisa de alguém interpretar).</p>
+      </section>
+
+      <section id="regras">
+        <span class="n">2</span>
+        <h2>Regra de negócio vira código previsível</h2>
+        <p>Tudo o que é regra vai para código comum, sem IA. Código erra do mesmo jeito todas as vezes, o que significa que dá para testar, explicar e corrigir. Uma IA pode responder diferente para o mesmo caso em dois dias seguidos, e isso não serve para regra de dinheiro.</p>
+        <p>As regras ficam explícitas, com nome, e cada caso guarda quais regras passou e em qual parou. Quando alguém pergunta "por que isso foi rejeitado?", a resposta é uma regra, não uma opinião.</p>
+        <div class="ex"><b>Exemplo de regra</b><p>Pedido de reembolso só é aprovado com prova de que o pagamento saiu. Um boleto emitido com o valor certo não basta, porque emitir não é pagar. Boleto sem pagamento é rejeitado; quando não dá para confirmar nem descartar o pagamento, o caso vai para revisão.</p></div>
+      </section>
+
+      <section id="revisao">
+        <span class="n">3</span>
+        <h2>"Revisão" é um resultado, não um erro</h2>
+        <p>Todo motor de auditoria encontra casos que não sabe decidir: documento ilegível, valor fora do padrão, exceção que a regra não previu. A tentação é forçar uma resposta para o fluxo não travar. Eu faço o contrário: <strong>revisão é um status oficial</strong>, ao lado de aprovado e rejeitado, sempre com o motivo anotado.</p>
+        <p>Assim o caso incerto nunca some num log nem passa adiante disfarçado de decisão. E o volume de revisão vira um número que dá para acompanhar e reduzir.</p>
+      </section>
+
+      <section id="ia">
+        <span class="n">4</span>
+        <h2>A IA lê o que a regra não consegue ler, e não chuta</h2>
+        <p>A IA entra depois das regras, e só nos casos em revisão em que o que falta é interpretar: ler um comprovante escaneado, achar um número num PDF, entender um texto livre. Ela recebe o caso com o contexto e o motivo da revisão.</p>
+        <p>Se a IA acha a evidência, o caso é resolvido e fica marcado como decidido com apoio de IA. Se não acha com segurança, o caso <strong>continua em revisão</strong> e vai para uma pessoa. A IA nunca é usada para empurrar uma aprovação de baixa confiança.</p>
+      </section>
+
+      <section id="travas">
+        <span class="n">5</span>
+        <h2>Uma decisão mais fraca não apaga uma mais forte</h2>
+        <p>Quando regra, IA e pessoa podem mexer no mesmo caso em momentos diferentes, é fácil uma resposta atrasada sobrescrever uma decisão já tomada. Duas travas evitam isso:</p>
+        <ul>
+          <li><strong>Só atualiza o que ainda está pendente.</strong> A resposta da IA ou da pessoa só é aplicada se o caso ainda estiver em revisão.</li>
+          <li><strong>Confere o lote antes de aplicar.</strong> Se o arquivo de origem vier vazio ou muito menor do que o esperado, a operação inteira para. Nada é aplicado pela metade.</li>
+        </ul>
+        <p>Também evito duplicar fila: antes de mandar um lote novo para revisão, confiro o que já está pendente em outro lugar, para ninguém revisar o mesmo caso duas vezes.</p>
+      </section>
+
+      <section id="origem">
+        <span class="n">6</span>
+        <h2>Toda decisão diz de onde veio e quando</h2>
+        <p>Cada caso carrega dois campos: <strong>a origem da decisão</strong> (regra, IA ou pessoa) e <strong>a data e hora</strong>. Isso fica no próprio dado, não só num log que alguém precisa garimpar.</p>
+        <p>Meses depois, quando a auditoria interna ou um parceiro perguntar por que algo foi pago, a resposta está na linha. Isso também mostra onde a automação está ganhando espaço e onde ainda depende de gente.</p>
+        <p>E existe um só caminho para atualizar o relatório consolidado: qualquer etapa que muda um status chama a mesma rotina no final, para o painel nunca contar uma história diferente da base.</p>
+      </section>
+
+      <section id="confirmar">
+        <span class="n">7</span>
+        <h2>Ação que sai da empresa pede confirmação escrita</h2>
+        <p>Publicar resultados para parceiros, enviar e-mails, rodar em produção ou apagar dados não acontece com um clique. A tela descreve o efeito exato da ação e pede que a pessoa digite uma palavra de confirmação.</p>
+        <p>O estado do trabalho fica salvo em disco, não na tela aberta. Se a janela fecha ou a conexão cai no meio, nada se perde e nada roda duas vezes.</p>
+      </section>
+    </article>
+  </div>
+</section>
+
+<section class="band measure" id="medir">
+  <div class="wrap">
+    <h2>Como medir se está funcionando</h2>
+    <p class="lead">Meço antes de automatizar e depois, com os mesmos indicadores. Sem a linha de base, qualquer ganho vira impressão.</p>
+    <div class="mgrid">
+      <div class="m"><b>Decididos pela regra</b><p>Quantos casos terminam na primeira etapa, sem IA e sem pessoa.</p></div>
+      <div class="m"><b>Taxa de revisão</b><p>Quantos casos precisam de alguém, e por qual motivo. O motivo mais comum é o próximo alvo.</p></div>
+      <div class="m"><b>Tempo de ciclo</b><p>Do pedido chegar até a decisão final, separado por origem da decisão.</p></div>
+      <div class="m"><b>Decisões revertidas</b><p>Quantas decisões automáticas alguém precisou corrigir depois. É o indicador de qualidade da regra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band check" id="perguntas">
+  <div class="wrap">
+    <h2>Antes de automatizar uma auditoria, responda</h2>
+    <ol>
+      <li><span><strong>Que ações não têm volta</strong> ou saem da empresa? Elas pedem confirmação escrita.</span></li>
+      <li><span><strong>O que é regra e o que é julgamento</strong> no processo de hoje?</span></li>
+      <li><span><strong>Para onde vai o caso incerto</strong>, e quem olha?</span></li>
+      <li><span><strong>Mais de uma fonte decide o mesmo caso?</strong> Então precisa de travas e de origem registrada.</span></li>
+      <li><span><strong>Onde fica o estado</strong> entre uma rodada e outra?</span></li>
+      <li><span><strong>Qual é a linha de base</strong> dos indicadores antes de começar?</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band talk" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Quer trocar ideia sobre isso?</h2>
+      <p>Gosto de conversar com quem está levando IA para operação jurídica, cobrança ou back-office, seja para aprender, seja para comparar caminhos.</p>
+    </div>
+    <div class="cta">
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn</a>
+      <a class="btn" href="../">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Caio Schultz · São Paulo</span>
+    <span><a data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">LinkedIn</a> · <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar IA em Cobrança</a></span>
+  </div>
+</footer>
+</body>
+</html>

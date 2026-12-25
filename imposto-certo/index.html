@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imposto Certo</title>
+<meta name="description" content="Imposto Certo: estimativa de quanto o prestador de serviço sem funcionários paga com a reforma tributária, comparando Nanoempreendedor, Autônomo, MEI, Simples Nacional e Lucro Presumido.">
+<link rel="canonical" href="https://caioschultz.com.br/imposto-certo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imposto Certo · calculadora do prestador de serviço">
+<meta property="og:description" content="Compare Nano, Autônomo, MEI, Simples e Presumido já com a reforma tributária. Estimativa educativa, não substitui um contador.">
+<meta property="og:url" content="https://caioschultz.com.br/imposto-certo/">
+<meta property="og:locale" content="pt_BR">
+<meta name="author" content="Caio Schultz">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#1a0f1f">
+<meta property="og:site_name" content="Caio Schultz">
+<meta property="og:image" content="https://caioschultz.com.br/assets/og/imposto-certo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Imposto Certo, calculadora do prestador de serviço">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Night desk: plum-black ground in both themes, white ink, rose accent, dusk support */
+:root{color-scheme:dark;--bg:#1a0f1f;--pan:#24162a;--pan2:#2e1d35;--line:#47324f;--ink:#fff;--mut:#cdbfd6;--rose:#ff8fa3;--dusk:#8f7aa8;--ok:#9be3c0;--warn:#ffd08a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:500;margin-bottom:14px}
+h3{font-size:19px;font-weight:600}
+a{color:var(--rose)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+header .brand{font:700 18px/1 "Inter Tight",Inter,sans-serif;color:var(--rose);margin:0 0 14px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+header .brand,header nav{grid-column:1/-1}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:300}
+header .intro p{margin:0;color:var(--mut)}
+header .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+header .facts div{border-top:2px solid var(--rose);padding-top:8px;font-size:14px;color:var(--mut)}
+header .facts b{display:block;font:700 22px/1.1 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+header nav{border-top:1px solid var(--line);padding-top:16px;margin-top:8px!important}
+@media(max-width:800px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:8px;margin-top:18px;padding-bottom:4px}
+nav a{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--ink);font-size:14px}
+nav a:hover{border-color:var(--rose)}
+</style>
+<style>
+.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+.site a{color:var(--mut);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.site a:hover{color:var(--ink)}
+.site a b{color:var(--ink);font-weight:600;margin-left:6px}
+header .intro .warnbox{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--pan);border-left:3px solid var(--warn);font-size:14px;color:var(--mut)}
+header .intro .warnbox b{color:var(--ink)}
+</style>
+<div class="site"><a href="../">←<b>Caio Schultz</b></a><a href="#base">Base legal e data das regras</a></div>
+<header class="band">
+ <div class="wrap">
+  <p class="brand">Imposto Certo · calculadora do prestador de serviço</p>
+  <h1>Quanto imposto você vai pagar como prestador de serviço?</h1>
+  <div class="intro">
+   <p>Compare Nanoempreendedor, Autônomo, MEI, Simples Nacional e Lucro Presumido já com a reforma tributária (CBS e IBS), o novo teto do MEI e a nova regra de IR sobre dividendos. Preencha os dados; o resultado muda na hora.</p>
+   <p class="warnbox"><b>É uma estimativa, não substitui um contador.</b> Usa as regras publicadas até dezembro de 2026, listadas com a fonte em "Base legal". 2029 e 2033 são projeções.</p>
+   <div class="facts"><div><b>5 regimes</b>comparados lado a lado</div><div><b>2026–2033</b>da regra atual ao modelo final</div><div><b>ISS da cidade</b>preenchido para 9 capitais</div></div>
+  </div>
+  <nav class="scroll" aria-label="Seções">
+   <a href="#calc">Calculadora</a><a href="#regimes">Os regimes</a><a href="#reforma">Linha do tempo</a><a href="#conceitos">Conceitos</a><a href="#duvidas">Dúvidas</a><a href="#base">Base legal</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+#calc{padding-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--pan);border-radius:16px;padding:18px;display:grid;gap:14px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+legend{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;font-size:17px;margin-bottom:6px}
+label{display:grid;gap:5px;font-size:14px;color:var(--mut)}
+label b{color:var(--ink);font-weight:500}
+input,select{width:100%;min-height:44px;padding:9px 12px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.hint{font-size:13px;color:var(--mut);margin:-4px 0 0}
+details.adv summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--rose);background:transparent;color:var(--rose);cursor:pointer;font-weight:600}
+.btn.fill{background:var(--rose);color:#1a0f1f}
+</style>
+<section id="calc" class="band">
+ <div class="wrap grid">
+  <form id="f" autocomplete="off">
+   <fieldset>
+    <legend>Atalhos de profissão</legend>
+    <div class="chips" id="chips"></div>
+   </fieldset>
+   <fieldset>
+    <legend>Você e o serviço</legend>
+    <label><b>Profissão / atividade</b><select id="prof"></select></label>
+    <p class="hint" id="profInfo"></p>
+    <label><b>Ano da simulação</b>
+     <select id="ano">
+      <option value="2026">2026 — regras atuais (ano de teste da CBS/IBS)</option>
+      <option value="2027" selected>2027 — CBS começa de verdade, MEI até R$ 110 mil</option>
+      <option value="2029">2029 — projeção: ISS começa a cair, IBS sobe</option>
+      <option value="2033">2033 — projeção: modelo final, sem ISS</option>
+     </select></label>
+    <label><b>Faturamento bruto por mês (R$)</b><input id="fat" type="number" inputmode="decimal" min="0" step="100" value="9000"></label>
+    <label><b>Despesas do trabalho por mês (R$)</b><input id="desp" type="number" inputmode="decimal" min="0" step="50" value="900"></label>
+    <p class="hint">Combustível, material, aluguel de sala, software, contador. Não inclua seus gastos pessoais.</p>
+    <label><b>Quanto do faturamento vem de empresas (clientes PJ)?</b>
+     <select id="b2b"><option value="0">Quase nada — atendo pessoas físicas</option><option value="50">Metade</option><option value="100">Quase tudo — atendo empresas</option></select></label>
+   </fieldset>
+   <fieldset>
+    <legend>Cidade e ISS</legend>
+    <div class="two">
+     <label><b>Cidade</b><input id="cid" type="text" value="São Paulo" list="cidades"></label>
+     <label><b>UF</b><select id="uf"></select></label>
+    </div>
+    <datalist id="cidades"></datalist>
+    <label><b>Alíquota de ISS da sua atividade nessa cidade</b>
+     <select id="iss"><option value="2">2% (mínimo legal)</option><option value="2.5">2,5%</option><option value="2.9">2,9%</option><option value="3">3%</option><option value="4">4%</option><option value="5" selected>5% (máximo legal, a mais comum)</option></select></label>
+    <div class="two">
+     <label><b>ISS fixo do autônomo (CPF), R$/mês</b><input id="issAut" type="number" inputmode="decimal" min="0" step="1" value="0"></label>
+     <label><b>ISS fixo de sociedade uniprofissional, R$/mês</b><input id="issSup" type="number" inputmode="decimal" min="0" step="1" value="0"></label>
+    </div>
+    <p class="hint" id="issInfo">Preenchidos pela cidade e pela profissão. Você pode trocar qualquer valor.</p>
+   </fieldset>
+   <fieldset>
+    <legend>Pró-labore e família</legend>
+    <label><b>Pró-labore mensal (R$)</b><input id="pl" type="number" inputmode="decimal" min="0" step="50" value="1621"></label>
+    <div class="row" id="plRow" hidden><button type="button" class="btn" id="plSm">Voltar ao salário mínimo</button></div>
+    <p class="hint">Já vem no salário mínimo, o valor mínimo legal e em geral o mais barato. É o "salário" que o dono da empresa tira e sobre o qual paga INSS. No Fator R a calculadora também testa o valor que paga menos.</p>
+    <div class="two">
+     <label><b>Dependentes no IR</b><input id="dep" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+     <label><b>INSS como pessoa física</b><select id="inssPF"><option value="11">11% do mínimo</option><option value="20" selected>20% da renda</option></select></label>
+    </div>
+   </fieldset>
+   <details class="adv">
+    <summary>Parâmetros avançados (para contadores)</summary>
+    <fieldset>
+     <label><b>Compras mensais que geram crédito de CBS/IBS (R$)</b><input id="cred" type="number" inputmode="decimal" min="0" step="50" value="300"></label>
+     <p class="hint">Só conta no regime regular: Presumido, Autônomo acima do nano e Simples híbrido.</p>
+     <div class="two">
+      <label><b>Salário mínimo (R$)</b><input id="sm" type="number" inputmode="decimal" step="1" value="1621"></label>
+      <label><b>Teto do INSS (R$)</b><input id="teto" type="number" inputmode="decimal" step="1" value="8475.55"></label>
+     </div>
+     <div class="two">
+      <label><b>CBS 2027 (%)</b><input id="cbs27" type="number" inputmode="decimal" step="0.1" value="10.4"></label>
+      <label><b>CBS projetada (%)</b><input id="cbsP" type="number" inputmode="decimal" step="0.1" value="10.5"></label>
+     </div>
+     <label><b>IBS de referência projetado, cheio (%)</b><input id="ibsP" type="number" inputmode="decimal" step="0.1" value="18.7"></label>
+     <p class="hint">CBS 2027: 10,5% de referência menos 0,1 ponto que vai para o IBS de teste. Projeções: CBS mantida e IBS pela estimativa do Comitê Gestor. Troque quando o Senado fixar os números.</p>
+    </fieldset>
+   </details>
+   <div class="row"><button type="button" class="btn" id="reset">Voltar ao exemplo</button><button type="button" class="btn fill" id="copy">Copiar resumo</button></div>
+   <p class="small mut" id="copyMsg" aria-live="polite"></p>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+#out{display:grid;gap:16px}
+.hero{background:var(--rose);color:#1a0f1f;border-radius:16px;padding:20px}
+.hero h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 8px;font-weight:700}
+.hero p{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.kpis div{background:#1a0f1f;color:#fff;border-radius:12px;padding:10px 12px}
+.kpis b{display:block;font:700 22px/1.1 "Inter Tight",Inter,system-ui,sans-serif}
+.kpis span{font-size:13px;color:var(--mut)}
+.bars{background:var(--pan);border-radius:16px;padding:16px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar:last-child{border-bottom:0}
+.bar .nm{font-weight:500}
+.bar .vl{text-align:right;font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:12px;background:var(--pan2);border-radius:99px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .t{background:var(--rose)}
+.track .p{background:var(--dusk)}
+.bar.off{opacity:.55}
+.bar .why{grid-column:1/-1;font-size:13px;color:var(--warn)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--pan);border-radius:16px;padding:16px}
+.card.best{outline:2px solid var(--rose)}
+.card summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;min-height:44px}
+.card summary::-webkit-details-marker{display:none}
+.card summary h3::after{content:" +";color:var(--rose)}
+.card[open] summary h3::after{content:" −"}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--rose);color:#1a0f1f;font-weight:600;margin-left:6px;vertical-align:2px}
+.tag.no{background:var(--pan2);color:var(--warn)}
+.sum2{grid-column:1/-1;font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-bottom:0}
+td small{display:block;color:var(--mut);font-size:13px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.alert{font-size:14px;color:var(--warn);margin:8px 0 0}
+</style>
+
+<style>
+.dark2{background:#120a16}
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.reg article{background:var(--pan);border-radius:16px;padding:18px}
+.reg h3{margin-bottom:6px}
+.reg ul{margin:8px 0 0;padding-left:18px}
+.reg li{margin:3px 0}
+.reg .who{color:var(--rose);font-size:14px;margin:0 0 6px}
+</style>
+<section id="regimes" class="band dark2">
+ <div class="wrap">
+  <h2>Os regimes, sem juridiquês</h2>
+  <div class="reg">
+   <article><h3>Nanoempreendedor</h3><p class="who">Pessoa física, sem CNPJ, que fatura pouco</p>
+    <p>Criado pela reforma. Quem fatura menos da metade do teto do MEI não paga CBS nem IBS. Continua pagando INSS e Imposto de Renda pelo CPF (carnê-leão).</p>
+    <ul><li>Limite: menos de R$ 40.500/ano em 2026, R$ 55.000 em 2027 e R$ 70.000 a partir de 2028 (metade do MEI).</li><li>Motorista e entregador, com ou sem app: só 25% do que recebem contam para o limite.</li><li>Não é um cadastro: é uma situação. Quem é MEI não é nano.</li></ul></article>
+   <article><h3>Autônomo (CPF)</h3><p class="who">Pessoa física acima do limite do nano</p>
+    <p>Paga INSS de 20%, IR pela tabela progressiva (até 27,5%) e, a partir de 2027, passa a ser contribuinte de CBS e IBS sobre o faturamento. É, em geral, a forma mais cara de trabalhar com renda alta.</p></article>
+   <article><h3>MEI</h3><p class="who">CNPJ simples para ocupações da lista oficial</p>
+    <p>Guia fixa por mês (DAS): 5% do salário mínimo de INSS + R$ 5 de ISS para serviços. Não paga CBS/IBS à parte.</p>
+    <ul><li>Teto: R$ 81 mil em 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028.</li><li>Só para ocupações permitidas: advogado, arquiteto, médico, psicólogo, programador e outras profissões intelectuais não podem.</li><li>Passou do teto em até 20%: paga a diferença e sai do MEI no ano seguinte. Acima de 20%: desenquadramento retroativo.</li></ul></article>
+   <article><h3>Simples Nacional</h3><p class="who">Microempresa (ME) ou empresa de pequeno porte, até R$ 4,8 milhões/ano</p>
+    <p>Uma guia (DAS) com quase tudo dentro. A alíquota depende do anexo da atividade e cresce com o faturamento dos últimos 12 meses.</p>
+    <ul><li>Anexo III: começa em 6%. Anexo IV (advocacia, limpeza): 4,5%, mas o INSS patronal de 20% sobre o pró-labore é pago à parte.</li><li>Anexo V: começa em 15,5%. Fator R: se a folha (pró-labore) for 28% ou mais do faturamento, a atividade cai no Anexo III.</li><li>A partir de 2027, pode recolher CBS/IBS fora do DAS ("Simples híbrido"), útil quando os clientes são empresas que querem crédito.</li></ul></article>
+   <article><h3>Lucro Presumido</h3><p class="who">Empresa que paga sobre um lucro presumido pela lei</p>
+    <p>IRPJ e CSLL sobre 32% do faturamento (16% transporte de passageiros, 8% para IRPJ no transporte de cargas), ISS da cidade e, até 2026, PIS/Cofins de 3,65%. Em 2027, PIS/Cofins dão lugar à CBS: esse é o regime que mais sente a reforma.</p>
+    <ul><li>Profissões regulamentadas (advogado, arquiteto, engenheiro, contador…) têm 30% de redução na CBS/IBS; saúde tem 60%.</li><li>Paga INSS de 20% sobre o pró-labore, além dos 11% descontados do sócio.</li></ul></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin-top:8px}
+.steps div{background:var(--pan);padding:16px}
+.steps div:first-child{border-radius:16px 0 0 16px}
+.steps div:last-child{border-radius:0 16px 16px 0;background:var(--rose);color:#1a0f1f}
+.steps b{font:700 28px/1 "Inter Tight",Inter,system-ui,sans-serif;display:block;margin-bottom:8px}
+.steps p{margin:0;font-size:15px}
+@media(max-width:700px){.steps div,.steps div:first-child,.steps div:last-child{border-radius:12px}.steps{gap:8px}}
+</style>
+<section id="reforma" class="band">
+ <div class="wrap">
+  <h2>O que muda, ano a ano</h2>
+  <div class="steps">
+   <div><b>2026</b><p>Ano de teste. CBS 0,9% e IBS 0,1% só destacados na nota; quem cumpre as obrigações não paga. Começa o IR de 10% sobre dividendos acima de R$ 50 mil/mês e a isenção de IR até R$ 5 mil.</p></div>
+   <div><b>2027</b><p>Acabam PIS e Cofins. Entra a CBS: referência de 10,5%, com 10,4% cobrados e 0,1% de IBS de teste. Teto do MEI sobe para R$ 110 mil. Simples pode ser "puro" ou "híbrido".</p></div>
+   <div><b>2028</b><p>Teto do MEI chega a R$ 140 mil; o nano vai a R$ 70 mil.</p></div>
+   <div><b>2029–2032</b><p>ISS e ICMS caem 10% ao ano; o IBS sobe na mesma medida (10%, 20%, 30%, 40%). A cidade onde o serviço é consumido passa a pesar mais.</p></div>
+   <div><b>2033</b><p>Fim do ISS. Ficam só CBS e IBS, cobrados no destino.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cx div{border-top:2px solid var(--dusk);padding-top:12px}
+.cx p{margin:6px 0 0;color:var(--mut)}
+</style>
+<section id="conceitos" class="band dark2">
+ <div class="wrap">
+  <h2>Conceitos que mudam a conta</h2>
+  <div class="cx">
+   <div><h3>Pró-labore</h3><p>Remuneração do sócio pelo trabalho. Tem INSS de 11% (descontado de você) e IR pela tabela. No Presumido e no Anexo IV a empresa ainda paga 20% de INSS sobre ele. Por isso, fora do Fator R, costuma valer um salário mínimo.</p></div>
+   <div><h3>Lucros e dividendos</h3><p>O que sobra na empresa depois dos impostos vai para você sem IR, até R$ 50 mil por mês por empresa. Acima disso, a empresa retém 10% sobre tudo no mês, e o valor é abatido no imposto mínimo da declaração.</p></div>
+   <div><h3>Imposto mínimo (IRPFM)</h3><p>Quem recebe mais de R$ 600 mil no ano passa a ter um IR mínimo que sobe de 0% a 10% até R$ 1,2 milhão. Há um redutor para que empresa + sócio não passem de 34%. A calculadora estima esse ajuste.</p></div>
+   <div><h3>Fator R</h3><p>Folha dos últimos 12 meses dividida pelo faturamento. Com 28% ou mais, atividades como consultoria, TI, arquitetura e medicina saem do Anexo V (15,5%+) e vão para o III (6%+). Às vezes vale subir o pró-labore.</p></div>
+   <div><h3>Crédito de CBS/IBS</h3><p>Imposto não cumulativo: a empresa que contrata você abate o que você destacou na nota. No Simples puro o crédito é pequeno; no Presumido e no Simples híbrido é integral. Para quem atende empresas, isso vira argumento de preço.</p></div>
+   <div><h3>Reduções de 30% e 60%</h3><p>18 profissões intelectuais regulamentadas (advogado, arquiteto, engenheiro, contador, economista, educação física…) têm 30% a menos de CBS/IBS. Serviços de saúde têm 60%. Na empresa, todos os sócios precisam ser da profissão.</p></div>
+   <div><h3>ISS e a cidade</h3><p>Até 2028 o ISS segue igual: de 2% a 5% conforme a cidade e o serviço, normalmente devido onde fica o prestador. Depois ele é trocado aos poucos pelo IBS, que pertence à cidade de quem contrata.</p></div>
+   <div><h3>Retenções na nota</h3><p>Clientes empresas podem reter IR (1,5%), PIS/Cofins/CSLL (4,65%) e ISS. Não é imposto a mais: é antecipação descontada do que você já devia. A calculadora mostra o custo final.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#duvidas details{border-bottom:1px solid var(--line)}
+#duvidas summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;padding:8px 0}
+#duvidas details p{margin:0 0 14px;color:var(--mut);max-width:75ch}
+</style>
+<section id="duvidas" class="band">
+ <div class="wrap">
+  <h2>Dúvidas comuns</h2>
+  <details><summary>Sou motorista de aplicativo. Preciso abrir CNPJ?</summary><p>Não necessariamente. Como só 25% do que você recebe conta para o limite do nano, dá para receber até cerca de R$ 162 mil por ano em 2026 (R$ 220 mil em 2027) sem pagar CBS/IBS. O MEI continua útil para ter INSS barato (5% do mínimo) e CNPJ. Compare as duas linhas na calculadora.</p></details>
+  <details><summary>Diarista e manicure: MEI ou nano?</summary><p>Se você fatura pouco, o nano não tem guia mensal, mas você precisa pagar INSS por conta própria para ter aposentadoria e auxílio-doença. O MEI junta INSS e ISS numa guia de cerca de R$ 86 e dá CNPJ e nota fiscal. A diferença em reais costuma ser pequena; o MEI ganha em proteção e organização.</p></details>
+  <details><summary>Advogado: Simples ou Presumido?</summary><p>A advocacia fica no Anexo IV do Simples (a partir de 4,5%) e paga 20% de INSS sobre o pró-labore à parte. No Presumido, a partir de 2027 entra a CBS (com 30% de redução para advogados) no lugar do PIS/Cofins. Se os clientes são empresas, o Simples híbrido ou o Presumido geram crédito integral para eles. Veja os dois cenários aqui.</p></details>
+  <details><summary>Por que o Autônomo (CPF) quase sempre sai mais caro?</summary><p>Porque você paga IR de até 27,5% sobre quase toda a renda e 20% de INSS, e, a partir de 2027, CBS/IBS se passar do limite do nano. Numa empresa, o lucro sai como dividendo isento até R$ 50 mil por mês.</p></details>
+  <details><summary>O resultado é exato?</summary><p>É uma estimativa séria, com as regras publicadas até dezembro de 2026, para quem trabalha sozinho e sem funcionários. Não cobre sublimite estadual, ISS fora do DAS acima de R$ 3,6 milhões, regimes específicos, retenções nem casos com mais de uma atividade. Antes de abrir ou trocar de regime, valide com um contador.</p></details>
+ </div>
+</section>
+
+<style>
+#base ul{color:var(--mut);padding-left:18px;max-width:90ch}
+#base li{margin:4px 0}
+footer{padding:24px max(5vw,16px) 40px;color:var(--mut);font-size:13px}
+</style>
+<section id="base" class="band dark2">
+ <div class="wrap">
+  <h2>Base legal e números usados</h2>
+  <ul>
+   <li>LC 214/2025: CBS, IBS, nanoempreendedor (art. 26, IV e § 10), redução de 30% (art. 127) e 60% para saúde; transição 2026–2033.</li>
+   <li>Resolução do Senado nº 61/2026: CBS de referência de 10,5% para 2027 (10,4% cobrados + 0,1% de IBS de teste).</li>
+   <li>LC 238/2026: teto do MEI de R$ 110 mil em 2027 e R$ 140 mil a partir de 2028.</li>
+   <li>LC 123/2006 e Resolução CGSN 140/2018: anexos III, IV e V do Simples, Fator R, MEI. Opção pelo regime regular de CBS/IBS no Simples (Res. CGSN 186/2026).</li>
+   <li>Lei 15.270/2025: redução do IR até R$ 5 mil (e parcial até R$ 7.350), retenção de 10% sobre dividendos acima de R$ 50 mil/mês e IR mínimo acima de R$ 600 mil/ano.</li>
+   <li>LC 224/2025: acréscimo de 10% na presunção do Lucro Presumido sobre a receita acima de R$ 5 milhões/ano.</li>
+   <li>ISS por cidade: alíquotas e valores fixos de São Paulo, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Brasília, Salvador, Fortaleza e Florianópolis pesquisados em dezembro de 2026 (leis municipais, prefeituras e cadastro da NFS-e nacional). Outras cidades usam 5%.</li>
+   <li>2026: salário mínimo R$ 1.621; teto do INSS R$ 8.475,55; DAS-MEI de serviços R$ 86,05. ISS entre 2% e 5% (LC 116/2003).</li>
+  </ul>
+ </div>
+</section>
+<footer><div class="wrap">Estimativa educativa, atualizada em dezembro de 2026. Não substitui a análise de um contador. Valores de 2029 e 2033 são projeções. Feito por <a href="../">Caio Schultz</a>.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* profissões: mei permitido, anexo (III, IV, FR), redução CBS/IBS, transporte, presunção IRPJ/CSLL */
+const PROF=[
+ {k:'diarista',c:'limpeza',n:'Diarista / faxina',mei:1,ax:'IV',red:0},
+ {k:'manicure',c:'beleza',n:'Manicure / pedicure',mei:1,ax:'III',red:0},
+ {k:'cabeleireiro',c:'beleza',n:'Cabeleireiro(a) / barbeiro',mei:1,ax:'III',red:0},
+ {k:'fotografo',c:'foto',n:'Fotógrafo(a)',mei:1,ax:'III',red:0},
+ {k:'motorista',c:'transp',n:'Motorista de aplicativo',mei:1,ax:'III',red:0,tr:'pass'},
+ {k:'entregador',c:'transp',n:'Entregador / motoboy',mei:1,ax:'III',red:0,tr:'carga'},
+ {k:'eletricista',c:'reparo',n:'Eletricista / encanador / reparos',mei:1,ax:'III',red:0},
+ {k:'professor',c:'ensino',n:'Professor(a) particular',mei:1,ax:'III',red:0},
+ {k:'personal',c:'fisico',ns:1,n:'Personal trainer (educação física)',mei:0,ax:'FR',red:.3},
+ {k:'designer',c:'pub',n:'Designer / social media',mei:0,ax:'FR',red:0},
+ {k:'ti',c:'ti',n:'Programador(a) / TI',mei:0,ax:'FR',red:0},
+ {k:'consultor',c:'geral',n:'Consultor(a) / marketing',mei:0,ax:'FR',red:0},
+ {k:'advogado',c:'adv',ns:1,sup:1,n:'Advogado(a)',mei:0,ax:'IV',red:.3},
+ {k:'arquiteto',c:'eng',ns:1,sup:1,n:'Arquiteto(a)',mei:0,ax:'FR',red:.3},
+ {k:'engenheiro',c:'eng',ns:1,sup:1,n:'Engenheiro(a)',mei:0,ax:'FR',red:.3},
+ {k:'contador',c:'geral',ns:1,sup:1,n:'Contador(a)',mei:0,ax:'III',red:.3},
+ {k:'psicologo',c:'saude',ns:1,sup:1,n:'Psicólogo(a)',mei:0,ax:'FR',red:.6},
+ {k:'medico',c:'med',ns:1,sup:1,n:'Médico(a)',mei:0,ax:'FR',red:.6},
+ {k:'dentista',c:'saude',ns:1,sup:1,n:'Dentista',mei:0,ax:'FR',red:.6},
+ {k:'fisio',c:'saude',ns:1,n:'Fisioterapeuta',mei:0,ax:'III',red:.6},
+ {k:'nutri',c:'saude',ns:1,n:'Nutricionista',mei:0,ax:'FR',red:.6},
+ {k:'outro3',c:'geral',n:'Outro serviço (Anexo III)',mei:0,ax:'III',red:0},
+ {k:'outroFR',c:'geral',ns:1,n:'Outro serviço intelectual (Fator R)',mei:0,ax:'FR',red:0}
+];
+
+/* ISS por cidade: g = alíquota geral; o = exceções por categoria; aut = ISS fixo do autônomo PF (R$/mês; ns = nível superior, d = demais); sup = sociedade uniprofissional (R$/mês por profissional). Pesquisa de dez/2026. */
+const CID=[
+ {n:'São Paulo',uf:'SP',g:5,o:{saude:2,med:2,ti:2.9},aut:{ns:0,d:0,t:'Autônomo PF cadastrado no CCM é isento de ISS em São Paulo (Lei 14.864/2008).'},sup:{v:120,t:'Estimativa: base de R$ 1.995,26 por profissional (até 5), corrigida pelo IPCA desde 2021, a 5%. A Lei 17.719/2021 é contestada na Justiça; a prefeitura não aceita SUP de sociedade limitada.'},src:'Lei 13.701/2003 (5% geral; 2% saúde; 2,9% informática).'},
+ {n:'Rio de Janeiro',uf:'RJ',g:5,o:{},aut:{ns:124.31,d:124.31,t:'Autônomo estabelecido paga R$ 124,31/mês em 2026 (2% sobre base de R$ 6.215,54). Sem estabelecimento, não há ISS.'},sup:null,src:'5% em 639 dos 704 códigos cadastrados na NFS-e nacional.'},
+ {n:'Belo Horizonte',uf:'MG',g:5,o:{saude:3,med:3,ensino:3,pub:3,ti:2.5,eng:2.5},aut:{ns:110.80,d:55.40,t:'R$ 332,39 por trimestre (nível superior) ou R$ 166,20 (demais) em 2026.'},sup:{v:278.80,t:'Sociedade de profissionais: a partir de R$ 278,80/mês por profissional em 2026.'},src:'Prefeitura de BH: 5% geral; 3% saúde, educação e publicidade; 2,5% informática e engenharia.'},
+ {n:'Curitiba',uf:'PR',g:5,o:{},aut:null,sup:null,src:'5% em 313 dos 336 códigos, incluindo informática, saúde e engenharia. Há ISS fixo anual para autônomos e sociedades (Decreto 2.672/2025), valor não pré-preenchido.'},
+ {n:'Porto Alegre',uf:'RS',g:5,o:{ti:2,med:2},aut:null,sup:null,src:'Tabela da LC 966: 5% se não previsto; 2% informática e medicina. Autônomo paga ISS-TP anual, valor não pré-preenchido.'},
+ {n:'Brasília',uf:'DF',g:5,o:{ti:2},aut:null,sup:null,src:'5% para advocacia, consultoria, engenharia e arquitetura; 2% para suporte em informática.'},
+ {n:'Salvador',uf:'BA',g:5,o:{saude:3,med:3,beleza:2},aut:null,sup:null,src:'5% em 662 dos 759 códigos; 3% saúde; 2% barbearia, cabeleireiro e manicure.'},
+ {n:'Fortaleza',uf:'CE',g:5,o:{ti:5},aut:null,sup:null,src:'5% como regra, inclusive informática.'},
+ {n:'Florianópolis',uf:'SC',g:5,o:{},aut:null,sup:null,src:'5% é a alíquota mais comum (190 códigos); há códigos a 2%, 2,5% e 3%.'}
+];
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function applyCity(){
+ const pr=PROF.find(x=>x.k==$('prof').value)||PROF[0];
+ const c=CID.find(x=>norm(x.n)==norm($('cid').value)&&x.uf==$('uf').value);
+ let msg;
+ if(c){
+  const r=c.o[pr.c]??(pr.c=='med'?c.o.saude:undefined)??c.g;
+  $('iss').value=String(r);
+  const a=c.aut?(pr.ns?c.aut.ns:c.aut.d):0;
+  $('issAut').value=a.toFixed(2);
+  $('issSup').value=(c.sup&&pr.sup)?c.sup.v.toFixed(2):'0';
+  msg=`${c.n}/${c.uf}: ${String(r).replace('.',',')}% para ${pr.n}. ${c.src} ${c.aut?c.aut.t:'ISS fixo do autônomo: confira na prefeitura.'}${pr.sup?' '+(c.sup?c.sup.t:'Sociedade uniprofissional: valor não pré-preenchido para esta cidade.'):''}`;
+ }else{
+  $('iss').value='5';$('issAut').value='0';$('issSup').value='0';
+  msg='Cidade fora da base pesquisada: usei 5%, a alíquota mais comum nas capitais. Confira a sua no código tributário da prefeitura ou na tabela oficial da NFS-e nacional.';
+ }
+ $('issInfo').textContent=msg+' Você pode trocar qualquer valor.';
+}
+const CHIPS=['diarista','manicure','motorista','fotografo','advogado','arquiteto','ti','psicologo'];
+const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+
+/* Simples: [teto faixa, alíquota nominal, dedução, repartição {irpj,csll,cofins,pis,cpp,iss}] */
+const SN={
+ III:[[180e3,.06,0,[4,3.5,12.82,2.78,43.4,33.5]],[360e3,.112,9360,[4,3.5,14.05,3.05,43.4,32]],[720e3,.135,17640,[4,3.5,13.64,2.96,43.4,32.5]],[1.8e6,.16,35640,[4,3.5,13.64,2.96,43.4,32.5]],[3.6e6,.21,125640,[4,3.5,12.82,2.78,43.4,33.5]],[4.8e6,.33,648000,[35,15,16.03,3.47,30.5,0]]],
+ IV:[[180e3,.045,0,[18.8,15.2,17.67,3.83,0,44.5]],[360e3,.09,8100,[19.8,15.2,20.55,4.45,0,40]],[720e3,.102,12420,[20.8,15.2,19.73,4.27,0,40]],[1.8e6,.14,39780,[17.8,19.2,18.9,4.1,0,40]],[3.6e6,.22,183780,[18.8,19.2,18.08,3.92,0,40]],[4.8e6,.33,828000,[53.5,21.5,20.55,4.45,0,0]]],
+ V:[[180e3,.155,0,[25,15,14.1,3.05,28.85,14]],[360e3,.18,4500,[23,15,14.1,3.05,27.85,17]],[720e3,.195,9900,[24,15,14.92,3.23,23.85,19]],[1.8e6,.205,17100,[21,15,15.74,3.41,23.85,21]],[3.6e6,.23,62100,[23,12.5,14.1,3.05,23.85,23.5]],[4.8e6,.305,540000,[35,15.5,16.44,3.56,29.5,0]]]
+};
+const IRT=[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[1/0,.275,908.73]];
+
+function irMes(bruto,inss,dep){
+ if(bruto<=0)return 0;
+ const base=Math.max(0,bruto-Math.max(inss+dep*189.59,607.20));
+ const f=IRT.find(t=>base<=t[0]);
+ const imp=Math.max(0,base*f[1]-f[2]);
+ let red=0;
+ if(bruto<=5000)red=imp;else if(bruto<=7350)red=Math.max(0,978.62-0.133145*bruto);
+ return Math.max(0,imp-red);
+}
+function das(A,ax){
+ const tb=SN[ax];const fx=tb.find(t=>A<=t[0])||tb[5];
+ const ef=A>0?Math.max(0,(A*fx[1]-fx[2])/A):fx[1];
+ const r=fx[3];const tot=A*ef;
+ return {ef,tot,irpj:tot*r[0]/100,csll:tot*r[1]/100,cofins:tot*r[2]/100,pis:tot*r[3]/100,cpp:tot*r[4]/100,iss:tot*r[5]/100,fx:tb.indexOf(fx)+1};
+}
+function irpfm(renda,irPago,div,eEmp){
+ if(renda<=600000)return {v:0,al:0};
+ const al=Math.min(.10,(renda/60000-10)/100);
+ let v=al*renda-irPago;
+ if(div>0&&eEmp+al>.34)v-=(eEmp+al-.34)*div;
+ return {v:Math.max(0,v),al};
+}
+function yr(a,p){
+ if(a==2026)return {mei:81000,cbs:0,ibs:0,cbsF:0,ibsF:0,issF:1,pis:1,lbl:'2026'};
+ if(a==2027)return {mei:110000,cbs:p.cbs27/100,ibs:.001,issF:1,pis:0,lbl:'2027'};
+ if(a==2029)return {mei:140000,cbs:p.cbsP/100,ibs:p.ibsP/100*.1,issF:.9,pis:0,lbl:'2029 (projeção)'};
+ return {mei:140000,cbs:p.cbsP/100,ibs:p.ibsP/100,issF:0,pis:0,lbl:'2033 (projeção)'};
+}
+
+function read(){
+ const n=id=>Math.max(0,parseFloat($(id).value)||0);
+ return {prof:PROF.find(x=>x.k==$('prof').value)||PROF[0],ano:+$('ano').value,fat:n('fat'),desp:n('desp'),b2b:+$('b2b').value,cid:$('cid').value.trim(),uf:$('uf').value,iss:n('iss')/100,issAut:n('issAut'),issSup:n('issSup'),pl:n('pl'),dep:Math.floor(n('dep')),inssPF:$('inssPF').value,cred:n('cred'),sm:n('sm')||1621,teto:n('teto')||8475.55,cbs27:n('cbs27'),cbsP:n('cbsP'),ibsP:n('ibsP')};
+}
+
+/* cada regime devolve: nome, ok, motivo, linhas [rótulo, valor anual, nota, tipo t|p], obs, credito */
+function calc(i){
+ const Y=yr(i.ano,i),pr=i.prof,A=i.fat*12,D=i.desp*12,red=pr.red,cr=i.cred*12;
+ const cbsE=Y.cbs*(1-red),ibsE=Y.ibs*(1-red);
+ const credIVA=Math.min(cr*(Y.cbs+Y.ibs),A*(cbsE+ibsE));
+ const supOn=pr.sup&&i.issSup>0;const issCidade=supOn?i.issSup*12*Y.issF:A*i.iss*Y.issF;
+ const nano=Y.mei/2,considerada=pr.tr?A*.25:A;
+ const R=[];
+
+ /* PF: nano e autônomo */
+ const pf=(isNano)=>{
+  const L=[];
+  let trib=pr.tr=='pass'?A*.6:pr.tr=='carga'?A*.1:Math.max(0,A-D);
+  const tm=trib/12;
+  let inss;
+  if(i.inssPF=='11')inss=.11*i.sm*12;
+  else{const base=pr.tr?Math.min(i.teto,Math.max(i.sm,i.fat*.2)):Math.min(i.teto,Math.max(i.sm,tm));inss=.2*base*12;}
+  const ir=irMes(tm,inss/12,i.dep)*12;
+  L.push(['INSS (contribuinte individual)',inss,i.inssPF=='11'?'11% do salário mínimo: aposentadoria por idade, sem tempo de contribuição. Só vale se você não presta serviço a empresas.':(pr.tr?'20% sobre 20% do valor bruto do transporte (base do INSS para motoristas), entre o mínimo e o teto.':'20% sobre a renda, entre o mínimo e o teto. Dá direito a todos os benefícios.'),'p']);
+  L.push(['IR pessoa física (carnê-leão)',ir,(pr.tr=='pass'?'Para transporte de passageiros, 60% do bruto é rendimento tributável. ':pr.tr=='carga'?'Para transporte de cargas, 10% do bruto é tributável. ':'Renda menos despesas do livro-caixa. ')+'Tabela de 2026 com a isenção até R$ 5 mil (Lei 15.270).','t']);
+  L.push(['ISS de autônomo',i.issAut*12*Y.issF,i.issAut>0?`Valor fixo de ${brl2(i.issAut)} por mês em ${esc(i.cid||'sua cidade')}.`:'Zero: isento na sua cidade ou valor não informado.','t']);
+  if(!isNano&&Y.cbs>0){
+   L.push(['CBS',Math.max(0,A*cbsE-cr*Y.cbs),'Acima do limite do nano, a pessoa física que presta serviço com habitualidade é contribuinte.'+(red?` Redução de ${red*100}% para a sua profissão.`:''),'t']);
+   L.push(['IBS',Math.max(0,A*ibsE-cr*Y.ibs),Y.issF<1?'Substitui o ISS aos poucos; vai para a cidade e o estado de quem contrata.':'Alíquota de teste em 2027 e 2028.','t']);
+  }
+  return {L,irPago:ir,renda:trib};
+ };
+ {
+  const ok=considerada<nano;
+  const r=pf(true);
+  R.push({id:'nano',nm:'Nanoempreendedor (CPF)',ok,why:ok?'':`Receita considerada de ${brl(considerada)} passa do limite de ${brl(nano)} no ano.`,L:r.L,obs:'Sem CNPJ e sem CBS/IBS. Emite recibo ou nota avulsa. Atenção: se você não recolher o INSS, fica sem aposentadoria e sem auxílio-doença.'+(pr.tr?' Para motorista e entregador, só 25% do bruto conta para o limite.':''),cred:'Nenhum: cliente empresa não aproveita crédito.'});
+  const r2=pf(false);
+  const im=irpfm(r2.renda,r2.irPago,0,0);if(im.v)r2.L.push(['IR mínimo (alta renda)',im.v,`Renda acima de R$ 600 mil: alíquota mínima estimada de ${pct(im.al)}.`,'t']);
+  R.push({id:'auto',nm:'Autônomo (CPF, acima do nano)',ok:!ok,why:ok?'Você está no limite do nano: veja a linha de cima.':'',L:r2.L,obs:i.ano==2026?'Em 2026 a CBS/IBS ainda é teste; o peso do autônomo é o IR de até 27,5% e o INSS.':'A partir de 2027 o autônomo acima do nano paga CBS/IBS sobre o faturamento, como uma empresa do regime regular.',cred:Y.cbs?'Integral: o cliente empresa aproveita a CBS/IBS que você destacar.':'—'});
+ }
+
+ /* MEI */
+ {
+  const lim=Y.mei;let ok=pr.mei&&A<=lim*1.2,why='';
+  if(!pr.mei)why='Sua profissão não está na lista de ocupações do MEI.';
+  else if(A>lim*1.2)why=`Faturamento acima de ${brl(lim*1.2)} (teto + 20%): desenquadramento retroativo.`;
+  const dasM=i.sm*.05+5,L=[];
+  L.push(['DAS-MEI: INSS (5% do mínimo)',i.sm*.05*12,'Dá direito a aposentadoria por idade, auxílio-doença e salário-maternidade.','p']);
+  L.push(['DAS-MEI: ISS fixo',60,'R$ 5 por mês, qualquer que seja a cidade.','t']);
+  let exc=0;if(pr.mei&&A>lim){exc=(A-lim)*(pr.ax=='IV'?.045:.06);L.push(['Excesso sobre o teto',exc,'Passou do teto em até 20%: a diferença paga pela alíquota do Simples, e você vira ME no ano seguinte.','t']);}
+  const lucro=Math.max(0,A-D),ise=A*(pr.tr=='pass'?.16:pr.tr=='carga'?.08:.32),trib=Math.max(0,lucro-ise);
+  const ir=irMes(trib/12,0,i.dep)*12;
+  L.push(['IR do dono na declaração',ir,`Do lucro, ${brl(ise)} são isentos (${pr.tr=='pass'?'16%':pr.tr=='carga'?'8%':'32%'} do faturamento). O restante (${brl(trib)}) entra na declaração anual.`,'t']);
+  R.push({id:'mei',nm:'MEI',ok,why,L,obs:`Guia de ${brl2(dasM)} por mês. Teto de ${brl(lim)} no ano de ${Y.lbl.slice(0,4)}. O MEI não pode ter sócio nem outra empresa e não escolhe Simples híbrido.`,cred:Y.cbs?'Pequeno: o MEI não destaca CBS/IBS como o regime regular.':'—'});
+ }
+
+ /* Simples Nacional */
+ const simples=(ax,pl,label,id,hib)=>{
+  const L=[],d=das(A,ax);
+  const ok=A<=4.8e6;
+  let dasV=d.tot;
+  if(hib)dasV=d.tot-d.cofins-d.pis;
+  L.push([`DAS — Anexo ${ax}, faixa ${d.fx}`,dasV,`Alíquota efetiva de ${pct(d.ef)} sobre o faturamento${hib?', sem a parte de PIS/Cofins (CBS), que passa a ser paga por fora':''}. Inclui IRPJ ${brl(d.irpj)}, CSLL ${brl(d.csll)}, ${i.ano>=2027?'CBS (antes PIS/Cofins)':'PIS/Cofins'} ${brl(d.pis+d.cofins)}, ${ax=='IV'?'':'INSS patronal '+brl(d.cpp)+', '}ISS ${brl(d.iss)}.`,'t']);
+  if(hib){
+   L.push(['CBS no regime regular',Math.max(0,A*cbsE-cr*Y.cbs),`${pct(cbsE)} sobre o faturamento, menos crédito das compras.`,'t']);
+   L.push(['IBS no regime regular',Math.max(0,A*ibsE-cr*Y.ibs),'Alíquota de teste até 2028.','t']);
+  }
+  const plm=Math.max(i.sm,pl);
+  if(ax=='IV')L.push(['INSS patronal 20% sobre o pró-labore',plm*.2*12,'No Anexo IV o INSS da empresa não está no DAS.','t']);
+  const inss=Math.min(plm,i.teto)*.11;
+  L.push(['INSS do sócio (11% do pró-labore)',inss*12,`Pró-labore de ${brl2(plm)} por mês.`,'p']);
+  const irpl=irMes(plm,inss,i.dep)*12;
+  L.push(['IR sobre o pró-labore',irpl,'Retido na fonte pela tabela mensal, com a redução da Lei 15.270.','t']);
+  const impEmp=L.filter(x=>x[3]=='t').reduce((s,x)=>s+x[1],0)-irpl;
+  const lucro=Math.max(0,A-D-impEmp-plm*12);
+  const divM=lucro/12;
+  const ret=divM>50000?divM*.1*12:0;
+  const eEmp=(A-D-plm*12)>0?(d.irpj+d.csll)/(A-D-plm*12):0;
+  const im=irpfm(plm*12+lucro,irpl,lucro,eEmp);
+  if(im.v)L.push(['IR mínimo de alta renda (estimado)',im.v,`Renda anual acima de R$ 600 mil. Alíquota mínima de ${pct(im.al)}, já com o redutor de 34%.`,'t']);
+  const fr=A>0?plm*12/A:0;
+  let obs=`Sobra para distribuir como lucro isento: ${brl(lucro)} no ano (${brl(divM)}/mês).`;
+  if(ret)obs+=` Como passa de R$ 50 mil por mês, a empresa retém 10% (${brl(ret)} no ano), abatidos no ajuste anual.`;
+  if(pr.ax=='FR')obs+=` Fator R: ${pct(fr)} (precisa de 28% para o Anexo III).`;
+  if(hib)obs+=' O Simples híbrido mantém o Simples para os demais tributos; a opção é feita no Portal do Simples (prazo de 2027 já passou; próxima janela em março, para o 2º semestre).';
+  return {id,nm:label,ok,why:ok?'':'Faturamento acima de R$ 4,8 milhões.',L,obs,cred:Y.cbs?(hib?'Integral: o cliente empresa aproveita toda a CBS/IBS.':`Limitado ao que está no DAS (cerca de ${pct((d.cofins+d.pis)/Math.max(A,1))} do valor da nota).`):'—'};
+ };
+ if(pr.ax=='FR'){
+  const plV=Math.max(i.sm,i.pl);
+  R.push(simples('V',plV,'Simples Nacional — Anexo V','snV'));
+  const plR=Math.max(plV,Math.ceil(A*.28/12/10)*10);
+  R.push(simples('III',plR,`Simples — Anexo III pelo Fator R (pró-labore ${brl(plR)})`,'snFR'));
+  if(Y.cbs>0&&i.b2b>0){const vV=R[R.length-2],vR=R[R.length-1];const tot=r=>r.L.reduce((s,x)=>s+x[1],0);
+   const useIII=tot(vR)<=tot(vV);R.push(simples(useIII?'III':'V',useIII?plR:plV,`Simples híbrido (Anexo ${useIII?'III':'V'})`,'snH',1));}
+ }else{
+  R.push(simples(pr.ax,i.pl,`Simples Nacional — Anexo ${pr.ax}`,'sn'));
+  if(Y.cbs>0&&i.b2b>0)R.push(simples(pr.ax,i.pl,`Simples híbrido (Anexo ${pr.ax})`,'snH',1));
+ }
+
+ /* Lucro Presumido */
+ {
+  const L=[],pIR=pr.tr=='pass'?.16:pr.tr=='carga'?.08:.32,pCS=pr.tr?.12:.32;
+  const ext=x=>Math.min(A,5e6)*x+Math.max(0,A-5e6)*x*1.1;
+  const bIR=ext(pIR),bCS=ext(pCS);
+  const irpj=bIR*.15+Math.max(0,bIR-240000)*.10,csll=bCS*.09;
+  L.push(['IRPJ',irpj,`15% sobre ${pct(pIR)} do faturamento + 10% de adicional sobre o lucro presumido acima de R$ 20 mil/mês.${A>5e6?' Receita acima de R$ 5 milhões com presunção 10% maior (LC 224).':''}`,'t']);
+  L.push(['CSLL',csll,`9% sobre ${pct(pCS)} do faturamento.`,'t']);
+  if(Y.pis)L.push(['PIS e Cofins',A*.0365,'0,65% + 3%, cumulativos. Em 2026 a CBS/IBS de teste não é cobrada de quem cumpre as obrigações acessórias.','t']);
+  else{
+   L.push(['CBS',Math.max(0,A*cbsE-cr*Y.cbs),`${pct(cbsE)} sobre o faturamento${red?` (já com ${red*100}% de redução da profissão)`:''}, menos crédito de ${brl(cr*Y.cbs)} das compras. Substitui PIS/Cofins de 3,65%.`,'t']);
+   L.push(['IBS',Math.max(0,A*ibsE-cr*Y.ibs),Y.issF<1?'Vai substituindo o ISS; pertence ao destino.':'Alíquota de teste de 0,1% em 2027 e 2028.','t']);
+  }
+  if(Y.issF>0)L.push(['ISS',issCidade,supOn?`ISS fixo de sociedade uniprofissional: ${brl2(i.issSup)} por mês${Y.issF<1?', reduzido pela transição':''}. Exige sociedade de profissionais da mesma área; sem isso, vale ${pct(i.iss)} sobre o faturamento.`:`${pct(i.iss)} em ${esc(i.cid||'sua cidade')}${Y.issF<1?`, a ${Y.issF*100}% na transição`:''}.`,'t']);
+  const plm=Math.max(i.sm,i.pl);
+  L.push(['INSS patronal 20% sobre o pró-labore',plm*.2*12,'Fora do Simples, a empresa paga 20% sobre o pró-labore.','t']);
+  const inss=Math.min(plm,i.teto)*.11;
+  L.push(['INSS do sócio (11% do pró-labore)',inss*12,`Pró-labore de ${brl2(plm)} por mês.`,'p']);
+  const irpl=irMes(plm,inss,i.dep)*12;
+  L.push(['IR sobre o pró-labore',irpl,'Retido na fonte, tabela de 2026.','t']);
+  const impEmp=L.filter(x=>x[3]=='t').reduce((s,x)=>s+x[1],0)-irpl;
+  const lucro=Math.max(0,A-D-impEmp-plm*12),divM=lucro/12,ret=divM>50000?divM*.1*12:0;
+  const lc=A-D-plm*12-plm*.2*12;const eEmp=lc>0?(irpj+csll)/lc:0;
+  const im=irpfm(plm*12+lucro,irpl,lucro,eEmp);
+  if(im.v)L.push(['IR mínimo de alta renda (estimado)',im.v,`Alíquota mínima de ${pct(im.al)}, já com o redutor de 34%.`,'t']);
+  let obs=`Lucro distribuível isento: ${brl(lucro)} no ano (${brl(divM)}/mês), com escrituração contábil.`;
+  if(ret)obs+=` Acima de R$ 50 mil por mês: retenção de 10% (${brl(ret)} no ano), compensada no ajuste anual.`;
+  obs+=' Pede contador e obrigações mensais mais pesadas que o Simples.';
+  R.push({id:'lp',nm:'Lucro Presumido',ok:A<=78e6,why:'',L,obs,cred:Y.cbs?'Integral: o cliente empresa aproveita toda a CBS/IBS.':'Nenhum relevante (PIS/Cofins cumulativos).'});
+ }
+
+ R.forEach(r=>{r.t=r.L.filter(x=>x[3]=='t').reduce((s,x)=>s+x[1],0);r.p=r.L.filter(x=>x[3]=='p').reduce((s,x)=>s+x[1],0);r.tot=r.t+r.p;r.liq=A-D-r.tot;r.carga=A>0?r.tot/A:0});
+ return {R,A,D,Y,nano,considerada};
+}
+
+function render(){
+ const i=read(),{R,A,D,Y}=calc(i),pr=i.prof;
+ $('profInfo').textContent=`${pr.mei?'Pode ser MEI. ':'Não pode ser MEI. '}${pr.ax=='FR'?'Simples pelo Fator R (Anexo III ou V).':'Simples no Anexo '+pr.ax+'.'}${pr.red?` CBS/IBS com ${pr.red*100}% de redução.`:''}${pr.tr?' Regra especial de transporte.':''}`;
+ const ok=R.filter(r=>r.ok).sort((a,b)=>a.tot-b.tot);
+ const best=ok[0],second=ok[1];
+ const max=Math.max(...R.filter(r=>r.ok).map(r=>r.tot),1);
+ const order=[...ok,...R.filter(r=>!r.ok)];
+ let h='';
+ if(best){
+  h+=`<div class="hero"><h2>${esc(best.nm)} é o mais barato para você</h2><p>Em ${Y.lbl}, faturando ${brl(i.fat)} por mês${i.cid?` em ${esc(i.cid)}/${esc(i.uf)}`:''}${second?`, economiza ${brl(second.tot-best.tot)} por ano frente a ${esc(second.nm)}`:''}.</p>
+  <div class="kpis"><div><b>${brl(best.tot/12)}</b><span>de tributos e INSS por mês</span></div><div><b>${pct(best.carga)}</b><span>do faturamento</span></div><div><b>${brl(best.liq/12)}</b><span>sobra no bolso por mês, já sem despesas</span></div><div><b>${brl(best.p/12)}</b><span>disso vai para a sua previdência</span></div></div></div>`;
+ }
+ h+=`<div class="bars"><h3>Custo anual por regime</h3>${order.map(r=>`<div class="bar${r.ok?'':' off'}"><span class="nm">${esc(r.nm)}</span><span class="vl">${r.ok?brl(r.tot)+' · '+pct(r.carga):'—'}</span><div class="track">${r.ok?`<i class="t" style="width:${r.t/max*100}%"></i><i class="p" style="width:${r.p/max*100}%"></i>`:''}</div>${r.ok?'':`<span class="why">${esc(r.why)}</span>`}</div>`).join('')}
+ <div class="leg"><span><i style="background:var(--rose)"></i>Tributos</span><span><i style="background:var(--dusk)"></i>INSS do dono (conta para aposentadoria)</span></div></div>`;
+ h+=order.map(r=>`<details class="card${r===best?' best':''}"${r===best?' open':''}><summary><h3>${esc(r.nm)}${r===best?'<span class="tag">Melhor</span>':''}${r.ok?'':'<span class="tag no">Não se aplica</span>'}</h3><span class="vl"><b>${brl(r.tot/12)}</b>/mês</span><span class="sum2">${r.ok?'':'Só para referência. '}Sobra ${brl(r.liq/12)} por mês · carga de ${pct(r.carga)}</span></summary>
+ ${r.ok?'':`<p class="alert">${esc(r.why)}</p>`}
+ <div class="scroll"><table><thead><tr><th>Tributo</th><th class="n">Por mês</th><th class="n">No ano</th></tr></thead><tbody>
+ ${r.L.map(x=>`<tr><td>${esc(x[0])}<small>${x[2]}</small></td><td class="n">${brl2(x[1]/12)}</td><td class="n">${brl(x[1])}</td></tr>`).join('')}
+ <tr class="tot"><td>Total</td><td class="n">${brl2(r.tot/12)}</td><td class="n">${brl(r.tot)}</td></tr></tbody></table></div>
+ <p class="note">${r.obs}</p>${i.b2b>0?`<p class="note"><b style="color:var(--ink)">Crédito para cliente empresa:</b> ${r.cred}</p>`:''}</details>`).join('');
+ h+=`<p class="small mut">Faturamento anual ${brl(A)}, despesas ${brl(D)}. Pessoa sozinha, sem funcionários, uma atividade. Valores em reais de ${Y.lbl}.</p>`;
+ $('out').innerHTML=h;
+ window.__last={i,R,A,D,Y,best};
+ try{localStorage.setItem('calcPJ',JSON.stringify(Object.fromEntries(IDS.map(id=>[id,$(id).value]))))}catch(e){}
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==pr.k));
+}
+
+const IDS=['prof','ano','fat','desp','b2b','cid','uf','iss','issAut','issSup','pl','dep','inssPF','cred','sm','teto','cbs27','cbsP','ibsP'];
+$('prof').innerHTML=PROF.map(p=>`<option value="${p.k}">${p.n}</option>`).join('');
+$('uf').innerHTML=UFS.map(u=>`<option${u=='SP'?' selected':''}>${u}</option>`).join('');
+$('cidades').innerHTML=CID.map(c=>`<option value="${c.n}">`).join('');
+$('chips').innerHTML=CHIPS.map(k=>`<button type="button" data-k="${k}">${PROF.find(p=>p.k==k).n.split(' /')[0].replace(' de aplicativo','')}</button>`).join('');
+$('prof').value='arquiteto';
+applyCity();
+const DEF=Object.fromEntries(IDS.map(id=>[id,$(id).value]));
+try{const s=JSON.parse(localStorage.getItem('calcPJ')||'null');if(s){IDS.forEach(id=>{if(s[id]!=null)$(id).value=s[id]});if(s.issAut==null)applyCity()}}catch(e){}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('prof').value=b.dataset.k;applyCity();render()});
+['prof','uf'].forEach(id=>$(id).addEventListener('change',()=>{applyCity();render()}));
+$('cid').addEventListener('change',()=>{const c=CID.find(x=>norm(x.n)==norm($('cid').value));if(c)$('uf').value=c.uf;applyCity();render()});
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{IDS.forEach(id=>$(id).value=DEF[id]);smOld=$('sm').value;applyCity();syncPl();render()});
+$('copy').addEventListener('click',async()=>{
+ const {i,R,Y,best}=window.__last;
+ const ok=R.filter(r=>r.ok).sort((a,b)=>a.tot-b.tot);
+ const t=[`Simulação de impostos — ${i.prof.n} — ${Y.lbl}`,`Faturamento: ${brl(i.fat)}/mês · Despesas: ${brl(i.desp)}/mês · ${i.cid}/${i.uf} · ISS ${pct(i.iss)} · Pró-labore ${brl(i.pl)}`,'',
+ ...ok.map((r,n)=>`${n+1}. ${r.nm}: ${brl(r.tot/12)}/mês (${pct(r.carga)}) — sobra ${brl(r.liq/12)}/mês`),'',
+ best?`Detalhe de ${best.nm}:`:'',...(best?best.L.map(x=>`- ${x[0]}: ${brl2(x[1]/12)}/mês`):[]),'','Estimativa; valide com um contador.'].join('\n');
+ try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Resumo copiado.'}catch(e){$('copyMsg').textContent='Não foi possível copiar neste navegador.'}
+});
+
+const syncPl=()=>{$('plRow').hidden=(parseFloat($('pl').value)||0)==(parseFloat($('sm').value)||1621)};
+let smOld=$('sm').value;
+$('sm').addEventListener('input',()=>{if((parseFloat($('pl').value)||0)==(parseFloat(smOld)||0))$('pl').value=$('sm').value;smOld=$('sm').value;syncPl();render()});
+$('pl').addEventListener('input',syncPl);
+$('plSm').addEventListener('click',()=>{$('pl').value=$('sm').value;syncPl();render()});
+syncPl();
+render();
+}
+</script>
+</body>
+</html>
