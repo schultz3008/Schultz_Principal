@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despejo arbitral nas varas cíveis</title>
+<meta name="description" content="Com a Res. 1.037/2026 do TJSP, o cumprimento de sentença arbitral de despejo sai das Varas Empresariais e vai para as varas cíveis. Os dados públicos do CNJ indicam execuções de 41% a 70% mais longas nas cíveis da capital.">
+<link rel="canonical" href="https://caioschultz.com.br/tempo-de-execucao/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Despejo arbitral nas varas cíveis: o que os dados públicos dizem sobre o prazo">
+<meta property="og:description" content="No painel Justiça em Números, as execuções nas varas cíveis da capital levam de 41% a 70% mais tempo que nas Varas Empresariais.">
+<meta property="og:url" content="https://caioschultz.com.br/tempo-de-execucao/">
+<meta property="og:locale" content="pt_BR">
+<meta name="author" content="Caio Schultz">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0e3a4a">
+<meta property="og:site_name" content="Caio Schultz">
+<meta property="og:image" content="https://caioschultz.com.br/assets/og/caio-schultz.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caio Schultz: operações, cobrança e IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,4.8vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* abertura */
+.top{background:var(--field);color:var(--on)}
+.top .crumb{color:var(--onsoft);font-size:15px;margin-bottom:16px}
+.top .crumb a{color:var(--on)}
+.top h1{max-width:22ch}
+.top .sum{margin-top:20px;font-size:clamp(18px,1.7vw,21px);color:var(--on);max-width:64ch}
+.top .meta{margin-top:16px;color:var(--onsoft);font-size:15px;max-width:72ch}
+
+/* gráfico */
+.chart{background:var(--field2);color:var(--on);padding-block:clamp(28px,4vw,48px)}
+.chart h2{font-size:clamp(22px,2.4vw,28px)}
+.chart .sub{color:var(--onsoft);font-size:15px;margin-top:6px;max-width:80ch}
+.bars{display:grid;gap:14px;margin-top:22px}
+.bar{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:6px 20px;align-items:center}
+.bar .nm{font-weight:600}
+.bar .nm small{display:block;font-weight:400;color:var(--onsoft);font-size:14px}
+.track{display:flex;align-items:center;gap:12px}
+.track i{display:block;height:28px;border-radius:8px;background:#ffffff40;flex:none}
+.track i.c{background:var(--coral)}
+.track b{font:800 22px/1 Archivo,sans-serif;white-space:nowrap}
+.track b span{font:600 15px Inter,sans-serif;color:var(--onsoft);margin-left:6px}
+.track b span.c{color:#ffb29f}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
+.src{margin-top:18px;color:var(--onsoft);font-size:14px;max-width:90ch}
+
+/* corpo */
+.body .wrap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:88px;display:grid;gap:2px;font-size:15px}
+.toc a{text-decoration:none;color:var(--soft);padding:8px 10px;border-radius:8px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--ink);border-left-color:var(--coral)}
+@media(max-width:900px){.body .wrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.toc a{flex:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap}}
+article{max-width:72ch}
+article section{padding-block:22px;border-top:1px solid var(--line)}
+article section:first-child{border-top:0;padding-top:0}
+article h2{margin-bottom:14px}
+article p+p,article p+ul,article ul+p,article p+.range,article .range+p{margin-top:12px}
+article p,article li{color:var(--soft)}
+article strong{color:var(--ink)}
+article ul{padding-left:20px;margin:0}
+article li{margin:6px 0}
+
+/* faixas vara a vara */
+.range{background:var(--mist);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+.rrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.rrow span{color:var(--ink);font-weight:600}
+.scale{position:relative;height:22px;background:var(--bg);border-radius:6px}
+.scale i{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--field)}
+.scale i.c{background:var(--coral)}
+.scale em{position:absolute;top:26px;font-style:normal;font-size:13px;color:var(--soft);transform:translateX(-50%)}
+.rrow + .rrow{margin-top:14px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-left:162px}
+@media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.axis{padding-left:0}}
+
+/* implicações */
+.use{background:var(--mist)}
+.ugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:900px){.ugrid{grid-template-columns:minmax(0,1fr)}}
+.u{background:var(--bg);border-radius:16px;padding:22px}
+.u b{display:block;font:700 18px Archivo,sans-serif}
+.u p{color:var(--soft);margin-top:8px;font-size:16px}
+.use .lead{color:var(--soft);max-width:66ch;margin-top:12px}
+
+.talk{background:var(--field);color:var(--on)}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.talk p{color:var(--onsoft);margin-top:12px;max-width:56ch}
+.talk .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.talk .btn:not(.pri){color:var(--on)}
+@media(max-width:820px){.talk .wrap{grid-template-columns:minmax(0,1fr)}.talk .cta{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../"><i>CS</i>Caio Schultz</a>
+    <nav aria-label="Navegação">
+      <a href="../">Início</a>
+      <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band top">
+  <div class="wrap">
+    <p class="crumb"><a href="../">Início</a> · Artigo</p>
+    <h1>Despejo arbitral nas varas cíveis: os dados públicos apontam prazos de 41% a 70% maiores</h1>
+    <p class="sum">A Res. 1.037/2026 do TJSP leva o cumprimento de sentença arbitral de despejo das Varas Empresariais para as varas cíveis. No painel público do CNJ, as execuções nas varas cíveis da capital levam bem mais tempo: quem opera despejo em São Paulo deve planejar prazos mais longos e medir vara a vara assim que os primeiros casos andarem.</p>
+    <p class="meta">Por Caio Schultz, dezembro de 2026. Usa só dados públicos do painel Justiça em Números do CNJ, com dados até 31/10/2026. Não traz números de nenhuma empresa.</p>
+  </div>
+</section>
+
+<section class="chart" aria-label="Tempo médio das execuções até a primeira baixa, por grupo de varas">
+  <div class="wrap">
+    <h2>Tempo médio da execução até a primeira baixa, em dias</h2>
+    <p class="sub">Execuções judiciais no TJSP, por grupo de varas da capital. A diferença é contra as Varas Empresariais.</p>
+    <div class="bars" id="bars">
+      <div class="bar"><span class="nm">3 Varas Empresariais da Capital<small>2.692 processos</small></span><div class="track"><i style="width:calc((100% - 120px) * 237 / 403)"></i><b>237</b></div></div>
+      <div class="bar"><span class="nm">1ª a 5ª Vara Cível do Foro Central<small>5.652 processos</small></span><div class="track"><i class="c" style="width:calc((100% - 120px) * 334 / 403)"></i><b>334<span class="c">+41%</span></b></div></div>
+      <div class="bar"><span class="nm">As 10 varas cíveis juntas<small>9.467 processos</small></span><div class="track"><i class="c" style="width:calc((100% - 120px) * 362 / 403)"></i><b>362<span class="c">+53%</span></b></div></div>
+      <div class="bar"><span class="nm">1ª a 5ª Vara Cível do Tatuapé<small>3.815 processos</small></span><div class="track"><i class="c" style="width:calc((100% - 120px) * 403 / 403)"></i><b>403<span class="c">+70%</span></b></div></div>
+    </div>
+    <p class="src">Fonte: CNJ, painel Justiça em Números, aba Tempos. Filtros: casos novos, TJSP, natureza Execução judicial. Dados até 31/10/2026, painel atualizado em 19/11/2026. Média ponderada pelo número de processos de cada vara.</p>
+  </div>
+</section>
+
+<section class="band body">
+  <div class="wrap">
+    <nav class="toc" aria-label="Seções do texto">
+      <a href="#muda">O que muda</a>
+      <a href="#dados">O que os dados mostram</a>
+      <a href="#como">Como li o painel</a>
+      <a href="#limites">O que os números não dizem</a>
+      <a href="#acompanhar">O que acompanhar</a>
+      <a href="#uso">Para quem opera despejo</a>
+    </nav>
+
+    <article>
+      <section id="muda">
+        <h2>O que muda com a Res. 1.037/2026</h2>
+        <p>Até aqui, o cumprimento de sentença arbitral de despejo na capital paulista corria nas Varas Empresariais. A Res. 1.037/2026 do TJSP transfere esses casos para as varas comuns, as cíveis.</p>
+        <p>Para quem depende desse cumprimento, a pergunta prática é uma só: <strong>quanto tempo a mais vai levar</strong> da distribuição até o mandado de desocupação? Ainda não há histórico de despejo arbitral nas varas cíveis para responder diretamente, então o melhor ponto de partida é comparar como os dois grupos de varas tratam execuções em geral.</p>
+      </section>
+
+      <section id="dados">
+        <h2>As varas cíveis da capital são mais lentas em todos os recortes</h2>
+        <p>No painel do CNJ, as três Varas Empresariais da Capital levam em média <strong>237 dias</strong> do início da execução até a primeira baixa. As cinco primeiras varas cíveis do Foro Central levam <strong>334 dias (+41%)</strong>, e as cinco do Tatuapé, <strong>403 dias (+70%)</strong>. Juntas, as dez varas cíveis do recorte ficam em 362 dias, 53% acima.</p>
+        <p>A diferença não é efeito de uma vara fora da curva. Vara a vara, as Empresariais vão de 131 a 287 dias, e as cíveis, de 303 a 525. As faixas nem se encostam:</p>
+        <div class="range" aria-label="Faixa do tempo médio por vara, em dias">
+          <div class="rrow"><span>Empresariais</span><div class="scale"><i style="left:calc(131 / 550 * 100%);width:calc((287 - 131) / 550 * 100%)"></i></div></div>
+          <div class="rrow"><span>Cíveis do recorte</span><div class="scale"><i class="c" style="left:calc(303 / 550 * 100%);width:calc((525 - 303) / 550 * 100%)"></i></div></div>
+          <div class="axis"><span>0</span><span>275 dias</span><span>550</span></div>
+        </div>
+        <p>Menor vara empresarial: 131 dias; maior: 287. Menor vara cível do recorte: 303 dias; maior: 525.</p>
+      </section>
+
+      <section id="como">
+        <h2>Como li o painel</h2>
+        <ul>
+          <li><strong>Fonte:</strong> painel público Justiça em Números, do CNJ, aba Tempos.</li>
+          <li><strong>Filtros:</strong> tipo casos novos, tribunal TJSP, natureza Execução judicial.</li>
+          <li><strong>Medida:</strong> tempo médio do início do processo até a primeira baixa, lido vara a vara.</li>
+          <li><strong>Agrupamento:</strong> média ponderada pelo número de processos de cada vara, para que uma vara pequena não pese como uma grande.</li>
+          <li><strong>Recorte:</strong> as 3 Varas Empresariais da Capital e as varas cíveis 1ª a 5ª do Foro Central e do Tatuapé.</li>
+        </ul>
+        <p>Qualquer pessoa consegue refazer a conta no painel com esses filtros. Se os números mudarem numa atualização, a comparação continua válida enquanto for feita com o mesmo recorte nos dois lados.</p>
+      </section>
+
+      <section id="limites">
+        <h2>O que esses números não dizem</h2>
+        <ul>
+          <li><strong>Não são só despejos.</strong> O painel junta todas as execuções judiciais, não apenas o cumprimento de sentença arbitral de despejo.</li>
+          <li><strong>Média até a baixa, não mediana até o mandado.</strong> O marco que importa para quem quer o imóvel de volta é o mandado de desocupação, que vem antes da baixa. E a média é puxada para cima pelos casos muito longos.</li>
+          <li><strong>Recorte pequeno.</strong> Só dez varas cíveis da capital entraram. Os foros regionais podem se comportar de outro jeito.</li>
+          <li><strong>O passado não tem a carga nova.</strong> As varas cíveis vão receber de uma vez um volume que antes ficava nas Empresariais, o que pode alongar os prazos além do que os dados passados mostram.</li>
+        </ul>
+        <p>Por isso trato a diferença como uma <strong>faixa para planejamento</strong>, de +41% a +70%, e não como uma previsão exata.</p>
+      </section>
+
+      <section id="acompanhar">
+        <h2>O que acompanhar daqui para frente</h2>
+        <ul>
+          <li>Os primeiros cumprimentos distribuídos às varas cíveis depois da resolução, medindo o tempo da distribuição até o mandado.</li>
+          <li>O benchmark do DataJud por vara e só para cumprimento de sentença, com medianas em vez de médias.</li>
+          <li>As demais varas cíveis do Foro Central e os foros regionais com mais distribuições de despejo.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</section>
+
+<section class="band use" id="uso">
+  <div class="wrap">
+    <h2>Para quem opera despejo em São Paulo</h2>
+    <p class="lead">O que eu faria com essa faixa antes de ter dados próprios das varas cíveis.</p>
+    <div class="ugrid">
+      <div class="u"><b>Rever prazos de planejamento</b><p>Aplicar de +41% a +70% sobre os prazos atuais de cumprimento ao projetar caixa, provisões e o que se promete ao proprietário.</p></div>
+      <div class="u"><b>Medir por vara, desde o primeiro caso</b><p>Registrar a vara e as datas de cada marco já nos primeiros processos. A diferença entre varas pode ser maior que a média.</p></div>
+      <div class="u"><b>Trocar a estimativa por dado próprio</b><p>Assim que houver casos suficientes nas cíveis, substituir a faixa do CNJ pela mediana real até o mandado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band talk" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Está medindo o mesmo efeito?</h2>
+      <p>Se você opera despejo ou cobrança judicial em São Paulo e está acompanhando a mudança de vara, gosto de comparar números e métodos.</p>
+    </div>
+    <div class="cta">
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn</a>
+      <a class="btn" href="../">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Caio Schultz · São Paulo</span>
+    <span><a data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">LinkedIn</a> · <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar IA em Cobrança</a></span>
+  </div>
+</footer>
+</body>
+</html>
