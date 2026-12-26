@@ -7,40 +7,42 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0e3a4a">
+<meta name="theme-color" content="#04141a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
 <style>
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-h1{font:800 clamp(36px,5.2vw,56px)/1.05 Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0;color:var(--on)}
-main{flex:1;background:var(--field);color:var(--on);padding:clamp(48px,8vw,120px) max(5vw,16px)}
-main p{color:var(--onsoft);font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:52ch}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.go .btn:not(.pri){color:var(--on)}
-.code{font:800 15px Archivo,sans-serif;color:var(--coral);margin-bottom:12px}
+body{min-height:100svh;display:flex;flex-direction:column}
+main{flex:1;display:grid;align-items:center}
+@media(max-width:900px){.top .menu{display:flex}}
+.big{font:300 clamp(120px,26vw,320px)/.85 var(--disp);letter-spacing:-.06em;background:linear-gradient(120deg,var(--ink) 30%,var(--cyan) 70%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:24px}
+main h1{font-size:clamp(32px,4.4vw,56px);font-weight:400}
+main p{color:var(--mut);font-size:clamp(17px,1.6vw,20px);margin-top:18px;max-width:52ch}
+.cta{margin-top:34px}
 </style>
 </head>
 <body>
-<header>
+<header class="top">
   <div class="wrap">
     <a class="brand" href="/"><i>CS</i>Caio Schultz</a>
-    <nav aria-label="Navegação">
+    <nav class="menu" aria-label="Navegação">
       <a href="/">Início</a>
       <a href="https://radar.caioschultz.com.br/">Radar</a>
     </nav>
   </div>
 </header>
-<main>
+<main class="band open">
   <div class="wrap">
-    <p class="code">Erro 404</p>
+    <p class="big" aria-hidden="true">404</p>
+    <p class="label">Erro 404</p>
     <h1>Esta página não existe</h1>
     <p>O endereço pode ter mudado ou ter sido digitado com algum erro. Daqui você chega a tudo o que está no site.</p>
-    <div class="go">
-      <a class="btn pri" href="/">Ir para o início</a>
+    <div class="cta">
+      <a class="btn pri" href="/">Ir para o início <span class="ar" aria-hidden="true">→</span></a>
       <a class="btn" href="/auditoria-com-ia/">Auditoria com IA</a>
       <a class="btn" href="/imposto-certo/">Imposto Certo</a>
+      <a class="btn" href="/tempo-de-execucao/">Artigo</a>
     </div>
   </div>
 </main>

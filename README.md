@@ -12,7 +12,7 @@ Site pessoal de Caio Schultz. HTML e CSS estáticos, sem etapa de build. O Radar
 ├── tempo-de-execucao/index.html artigo sobre prazos de despejo → /tempo-de-execucao/
 ├── 404.html                    página de erro (usada automaticamente pelo Cloudflare Pages)
 ├── assets/
-│   ├── css/base.css            cores, botões, topo e rodapé comuns
+│   ├── css/site.css            visual do site: cores, tipografia, topo, cartões e rodapé
 │   ├── img/                    favicon e ícones
 │   └── og/                     imagens de compartilhamento (1200×630)
 ├── favicon.ico
@@ -23,7 +23,7 @@ Site pessoal de Caio Schultz. HTML e CSS estáticos, sem etapa de build. O Radar
 └── _redirects                  redirecionamentos (endereços .html antigos → URLs limpas)
 ```
 
-Cada página tem o próprio `<style>` com o que é só dela. A calculadora Imposto Certo tem visual próprio e não usa `base.css`.
+Cada página tem o próprio `<style>` com o que é só dela. A calculadora Imposto Certo tem CSS próprio, com a mesma paleta, e não usa `site.css`.
 
 ## Ver no computador
 
@@ -48,4 +48,4 @@ Depois abra http://localhost:8000. A página 404 e os redirecionamentos só func
 ## Ao mudar uma página
 
 - Atualize a data em `sitemap.xml`.
-- Página nova: crie uma pasta com `index.html`, inclua no `sitemap.xml` e, se for usar o visual do site, ligue `../assets/css/base.css`.
+- Página nova: crie uma pasta com `index.html`, inclua no `sitemap.xml` e, se for usar o visual do site, ligue `../assets/css/site.css` e as fontes Inter Tight e Inter.

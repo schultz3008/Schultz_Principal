@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caio Schultz</title>
 <meta name="description" content="Caio Schultz: gerente sênior de operações, cerca de 20 anos em crédito, cobrança e operações, e automações com IA para operações jurídicas.">
 <link rel="canonical" href="https://caioschultz.com.br/">
@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0e3a4a">
+<meta name="theme-color" content="#04141a">
 <meta property="og:site_name" content="Caio Schultz">
 <meta property="og:image" content="https://caioschultz.com.br/assets/og/caio-schultz.png">
 <meta property="og:image:width" content="1200">
@@ -25,102 +25,113 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
-h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.8vw,44px);font-weight:700;letter-spacing:-.01em}
-h3{font-size:21px;font-weight:700;line-height:1.2}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.lead{font-size:clamp(17px,1.5vw,19px);color:var(--soft);max-width:62ch}
-.btn:hover{transform:translateY(-1px)}
-
-/* topo */
-@media(max-width:640px){nav a.opt{display:none}}
-
 /* abertura */
-.hero{background:var(--field);color:var(--on);padding-top:clamp(36px,5vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .who{color:var(--onsoft);font-weight:500;margin-bottom:14px;font-size:17px}
-.hero h1{color:var(--on)}
-.three{margin:22px 0 30px;display:grid;gap:10px;max-width:58ch}
-.three p{font-size:clamp(17px,1.5vw,19px);color:var(--on);padding-left:18px;position:relative}
-.three p::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.three p span{color:var(--onsoft)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.cta .btn:not(.pri){color:var(--on)}
-.art{width:100%;height:auto;display:block}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:560px;margin-inline:auto}}
+.hero{min-height:calc(100svh - 68px);display:grid;align-items:center;padding-top:clamp(40px,6vw,88px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff09 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/56px 56px;-webkit-mask-image:radial-gradient(75% 80% at 72% 40%,#000 15%,transparent 72%);mask-image:radial-gradient(75% 80% at 72% 40%,#000 15%,transparent 72%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:900px;height:900px;right:-260px;top:-240px;background:radial-gradient(closest-side,#3fd0c924,#3fd0c90a 55%,transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;z-index:1}
+.hero h1{font-size:clamp(56px,9vw,128px);line-height:.94;letter-spacing:-.05em}
+.hero h1 span{display:block}
+.who{color:var(--cyan);font-weight:500;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:8px}
+.who span{padding:6px 12px;border:1px solid #3fd0c940;border-radius:999px;background:#3fd0c90d;font-size:14px}
+.three{margin:30px 0 34px;display:grid;gap:14px;max-width:56ch}
+.three p{font-size:clamp(17px,1.4vw,19px);color:#d5e4e7;padding-left:22px;position:relative}
+.three p::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px #ff6b4a99}
+.three p span{color:var(--mut)}
+
+.engine{position:relative;border-radius:28px;border:1px solid var(--line2);background:linear-gradient(160deg,#0f3541f2,#071e26f2);box-shadow:0 60px 120px -40px #000,inset 0 1px 0 #ffffff14;padding:18px 18px 14px}
+.engine .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;padding:2px 6px 12px;border-bottom:1px solid var(--line)}
+.engine .bar i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffffff1f;margin-right:6px}
+.engine .bar b{color:var(--cyan);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.engine .bar b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:pulse 2s ease-in-out infinite}
+.engine svg{display:block;width:100%;height:auto;margin-top:6px}
+.engine .cap{color:var(--mut);font-size:14px;padding:6px 6px 0}
+@keyframes pulse{50%{opacity:.25}}
+.node rect{fill:#0a2630;stroke:#ffffff2e}
+.node.h rect{fill:#eef6f7;stroke:#eef6f7}
+.node text{font:600 15px var(--disp);fill:var(--ink)}
+.node.h text{fill:#04141a}
+.node .s{font:500 11.5px var(--text);fill:var(--mut)}
+.node.h .s{fill:#3a5560}
+.rail{fill:none;stroke:#ffffff1c;stroke-width:2}
+.rail.hot{stroke:url(#gr)}
+.tag{font:500 12px var(--text);fill:var(--dim)}
+.tag.c{fill:var(--coral2)}
+@media(max-width:960px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* números */
-.figs{background:var(--field2);color:var(--on);padding-block:clamp(28px,4vw,48px)}
-.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
-.fig{padding:18px 22px;border-left:1px solid #ffffff26}
+.figs{border-block:1px solid var(--line);background:var(--bg2);padding-block:clamp(28px,4vw,52px)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:10px clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
 .fig:first-child{border-left:0;padding-left:0}
-.fig b{display:block;font:800 clamp(34px,4vw,48px)/1 Archivo,sans-serif;letter-spacing:-.02em}
-.fig b em{font-style:normal;color:var(--coral)}
-.fig span{display:block;color:var(--onsoft);margin-top:8px;font-size:15px;max-width:26ch}
-@media(max-width:520px){.fig{border-left:0;padding-left:0;border-top:1px solid #ffffff26}.fig:first-child{border-top:0}}
+.fig b{display:block;font:300 clamp(44px,5.4vw,76px)/1 var(--disp);letter-spacing:-.045em}
+.fig b em{font-style:normal;color:var(--coral);font-size:.5em;letter-spacing:-.01em;margin-left:4px}
+.fig span{display:block;color:var(--mut);margin-top:12px;font-size:15px;max-width:26ch}
+@media(max-width:860px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}.fig:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:420px){.figs .wrap{grid-template-columns:minmax(0,1fr)}.fig{border-left:0;padding-left:0}}
+
+/* cabeçalho de seção */
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
 
 /* trajetória */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
-@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
-.steps{display:grid;gap:14px}
-.step{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
-.step .when{font:700 18px Archivo,sans-serif}
-.step .when small{display:block;font:500 15px Inter,sans-serif;color:var(--soft);margin-top:4px}
-.step p{color:var(--soft);max-width:66ch}
-.step strong{color:var(--ink)}
-.scale{margin-top:14px;display:grid;gap:8px;max-width:560px}
-.scale div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--soft)}
-.scale i{display:block;height:12px;border-radius:6px;background:var(--field)}
-.scale i.c{background:var(--coral)}
-@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}}
+.line{position:relative;display:grid;gap:0}
+.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--coral),var(--cyan) 60%,#ffffff10)}
+.step{position:relative;display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);gap:10px 40px;padding:0 0 clamp(28px,4vw,44px) 44px}
+.step::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.step:first-child::before{border-color:var(--coral);box-shadow:0 0 0 6px #ff6b4a1f}
+.when{font:500 24px/1.15 var(--disp);letter-spacing:-.02em}
+.when small{display:block;font:500 15px var(--text);color:var(--dim);margin-top:6px;letter-spacing:0}
+.step p{color:var(--mut);max-width:62ch}
+.step strong{color:var(--ink);font-weight:600}
+.scale{margin-top:20px;display:grid;gap:10px;max-width:560px}
+.scale div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:14px;color:var(--mut)}
+.scale i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#1b5a6b,var(--cyan))}
+.scale i.c{background:linear-gradient(90deg,#b8442a,var(--coral))}
+@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr);padding-left:36px}}
 
 /* o que faço */
-.work{background:var(--mist)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,28px)}
-@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
-.col{background:var(--bg);border-radius:18px;padding:26px}
-.col svg{width:48px;height:48px;margin-bottom:16px}
-.col p{color:var(--soft);margin-top:10px}
-.col ul{margin:14px 0 0;padding-left:18px;color:var(--soft)}
-.col li{margin:4px 0}
-.more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--coral-ink);text-underline-offset:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--mist);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#3fd0c914;border:1px solid #3fd0c93a;margin-bottom:22px}
+.col .ic svg{width:26px;height:26px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.col.mid .ic{background:#ff6b4a14;border-color:#ff6b4a40}
+.col.mid .ic svg{stroke:var(--coral)}
+.col p{margin-top:12px}
+.col strong{color:var(--ink);font-weight:600}
+.col ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.col li{color:#c9dade;font-size:15px;padding-left:20px;position:relative}
+.col li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--cyan)}
+.more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;font-weight:600;color:var(--coral2);text-decoration:none}
+.more:hover{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:13.5px;padding:6px 12px;border-radius:999px;background:#ffffff0a;border:1px solid var(--line);color:#c9dade}
 
-/* onde publico */
-.pubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.5vw,28px)}
-@media(max-width:820px){.pubs{grid-template-columns:minmax(0,1fr)}}
-.pub{border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:14px;min-height:300px}
-.pub.radar{background:var(--field);color:var(--on)}
-.pub.radar p{color:var(--onsoft)}
-.pub.rot{background:var(--mist)}
-.pub.rot p{color:var(--soft)}
-.pub.tool{background:var(--bg);border:1.5px solid var(--line);grid-column:1/-1;min-height:0}
-.pub.tool p{color:var(--soft);max-width:80ch}
-.pub.tool .tag{color:var(--coral-ink)}
-.pub .tag{font-weight:600;font-size:15px}
-.pub.radar .tag{color:#ffb29f}
-.pub.rot .tag{color:var(--coral-ink)}
-.pub .go{margin-top:auto;align-self:flex-start}
-.pub.radar .go{color:var(--on)}
-.soon{margin-top:auto;font-size:15px;color:var(--soft);font-weight:500}
-
-/* conversa */
-.talk{background:var(--field);color:var(--on)}
-.talk .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:center}
-.talk p{color:var(--onsoft);margin-top:14px;max-width:56ch;font-size:18px}
-.talk .cta{justify-content:flex-end}
-@media(max-width:820px){.talk .wrap{grid-template-columns:minmax(0,1fr)}.talk .cta{justify-content:flex-start}}
-
-.flow{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-28}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}.dot{display:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+/* publicações */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.bento .card{display:flex;flex-direction:column;gap:14px;min-height:280px;overflow:hidden}
+.bento .card:hover{transform:translateY(-2px)}
+.b-radar{grid-column:span 4;background:radial-gradient(70% 90% at 100% 0%,#3fd0c92b,transparent 60%),linear-gradient(180deg,#0f3541,#0a2630)}
+.b-rot{grid-column:span 2}
+.b-tool,.b-art{grid-column:span 3}
+@media(max-width:960px){.b-radar,.b-rot,.b-tool,.b-art{grid-column:span 6}}
+.kind{font-weight:500;font-size:14px;color:var(--cyan)}
+.b-rot .kind,.b-art .kind{color:var(--coral2)}
+.card h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
+.b-radar h3{font-size:clamp(28px,3.4vw,44px);font-weight:400;letter-spacing:-.03em}
+.card .btn{margin-top:auto;align-self:flex-start}
+.soon{margin-top:auto;font-size:15px;color:var(--dim);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 2s ease-in-out infinite}
+.minibars{display:grid;gap:8px;margin-top:4px}
+.minibars div{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:13px;color:var(--dim)}
+.minibars i{display:block;height:8px;border-radius:4px;background:#1b5a6b}
+.minibars i.c{background:var(--coral)}
+.minibars b{color:var(--ink);font-weight:500;text-align:right}
+.regs{display:flex;flex-wrap:wrap;gap:8px}
+.regs span{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid #ff6b4a40;color:#ffd2c7;background:#ff6b4a0d}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
@@ -128,118 +139,88 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio"><i>CS</i>Caio Schultz</a>
-    <nav aria-label="Seções">
-      <a class="opt" href="#trajetoria">Trajetória</a>
-      <a class="opt" href="#trabalho">O que faço</a>
-      <a class="opt" href="auditoria-com-ia/">Método</a>
-      <a class="opt" href="imposto-certo/">Imposto Certo</a>
-      <a class="opt" href="tempo-de-execucao/">Artigo</a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#trabalho">O que faço</a>
+      <a href="auditoria-com-ia/">Método</a>
+      <a href="imposto-certo/">Imposto Certo</a>
+      <a href="tempo-de-execucao/">Artigo</a>
       <a href="#publicacoes">Radar e Rotinai</a>
-      <a href="#contato">Contato</a>
+      <a class="go" href="#contato">Contato</a>
     </nav>
+    <details class="mob">
+      <summary aria-label="Abrir menu">Menu</summary>
+      <nav aria-label="Seções">
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#trabalho">O que faço</a>
+        <a href="auditoria-com-ia/">Método</a>
+        <a href="imposto-certo/">Imposto Certo</a>
+        <a href="tempo-de-execucao/">Artigo</a>
+        <a href="#publicacoes">Radar e Rotinai</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </details>
   </div>
 </header>
 
 <section class="band hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="who">Operações · crédito e cobrança · jurídico · IA</p>
-      <h1>Caio Schultz</h1>
+      <p class="who"><span>Operações</span><span>Crédito e cobrança</span><span>Jurídico</span><span>IA</span></p>
+      <h1>Caio <span>Schultz</span></h1>
       <div class="three">
         <p>Gerente Sênior de Operações na QuintoAndar, no time de Despejo e Jurídico.</p>
         <p>Cerca de 20 anos em crédito, cobrança e operações, <span>liderando times grandes e carteiras de centenas de milhões de reais.</span></p>
         <p>Construo automações com IA para operações jurídicas: <span>regra de negócio em código, IA onde precisa interpretar e uma pessoa decidindo o que importa.</span></p>
       </div>
       <div class="cta">
-        <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Conectar no LinkedIn</a>
+        <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Conectar no LinkedIn <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn" data-link="radar" href="https://radar.caioschultz.com.br/">Ler o Radar</a>
       </div>
     </div>
 
-    <svg class="art" viewBox="0 0 560 460" role="img" aria-label="Ilustração de um fluxo de operação: documentos entram, passam por regras, por IA e por revisão humana, e saem como resultado medido">
-      <defs>
-        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6178"/><stop offset="1" stop-color="#0e3a4a"/></linearGradient>
-        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8466"/><stop offset="1" stop-color="#f05232"/></linearGradient>
-      </defs>
-      <!-- fundo -->
-      <circle cx="300" cy="230" r="210" fill="url(#g1)" opacity=".75"/>
-      <circle cx="300" cy="230" r="150" fill="#ffffff" opacity=".05"/>
+    <figure class="engine" style="margin:0">
+      <div class="bar"><span><i></i><i></i><i></i></span><b>Fluxo de decisão</b></div>
+      <svg id="flow" viewBox="0 0 640 400" role="img" aria-label="Ilustração do fluxo: os casos entram, a maioria é decidida pela regra, alguns passam pela IA e poucos chegam a uma pessoa; toda decisão é registrada com origem e hora">
+        <defs>
+          <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#3fd0c9"/><stop offset="1" stop-color="#ff6b4a"/></linearGradient>
+          <radialGradient id="dc"><stop offset="0" stop-color="#3fd0c9"/><stop offset=".45" stop-color="#3fd0c955"/><stop offset="1" stop-color="#3fd0c900"/></radialGradient>
+          <radialGradient id="dk"><stop offset="0" stop-color="#ff8a6e"/><stop offset=".45" stop-color="#ff6b4a55"/><stop offset="1" stop-color="#ff6b4a00"/></radialGradient>
+          <path id="pa" d="M18 112 H170 V318 H612"/>
+          <path id="pb" d="M18 112 H340 V318 H612"/>
+          <path id="pc" d="M18 112 H510 V318 H612"/>
+          <g id="dotc"><circle r="11" fill="url(#dc)"/><circle r="3.5" fill="#dffaf8"/></g>
+          <g id="dotk"><circle r="11" fill="url(#dk)"/><circle r="3.5" fill="#ffe3da"/></g>
+        </defs>
 
-      <!-- caminho -->
-      <path id="trilho" d="M112 250 C160 250 170 150 236 150 S320 150 330 230 S400 330 452 300" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3" class="flow"/>
+        <text class="tag" x="18" y="80">Casos chegando</text>
+        <path class="rail" d="M18 112 H560"/>
+        <path class="rail" d="M170 112 V318 M340 112 V318 M510 112 V318"/>
+        <path class="rail hot" d="M120 318 H612"/>
 
-      <!-- pilha de documentos -->
-      <g transform="translate(40 190)">
-        <ellipse cx="62" cy="128" rx="58" ry="9" fill="#06232d" opacity=".5"/>
-        <rect x="18" y="10" width="86" height="108" rx="8" fill="#c6dbe1" transform="rotate(-8 60 64)"/>
-        <rect x="14" y="8" width="86" height="108" rx="8" fill="#e3eef1" transform="rotate(4 58 62)"/>
-        <rect x="10" y="6" width="86" height="108" rx="8" fill="#ffffff"/>
-        <path d="M74 6 h14 a8 8 0 0 1 8 8 v14 z" fill="#d6e4e8"/>
-        <rect x="22" y="26" width="46" height="7" rx="3.5" fill="#0e3a4a"/>
-        <rect x="22" y="44" width="62" height="5" rx="2.5" fill="#9fb6bd"/>
-        <rect x="22" y="56" width="56" height="5" rx="2.5" fill="#9fb6bd"/>
-        <rect x="22" y="68" width="60" height="5" rx="2.5" fill="#9fb6bd"/>
-        <rect x="22" y="88" width="30" height="12" rx="6" fill="url(#g2)"/>
-        <text x="53" y="150" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#d7e6ea">processos</text>
-      </g>
+        <g id="dots"></g>
 
-      <!-- regras -->
-      <g transform="translate(196 92)">
-        <ellipse cx="40" cy="104" rx="40" ry="7" fill="#06232d" opacity=".5"/>
-        <rect x="0" y="12" width="80" height="80" rx="18" fill="#f3f8f9"/>
-        <path d="M0 62 H80 V74 a18 18 0 0 1 -18 18 H18 a18 18 0 0 1 -18 -18 Z" fill="#dbe8ec"/>
-        <rect x="16" y="30" width="48" height="8" rx="4" fill="#0e3a4a"/>
-        <rect x="16" y="46" width="34" height="8" rx="4" fill="#0e3a4a"/>
-        <rect x="54" y="46" width="10" height="8" rx="4" fill="#ff6b4a"/>
-        <rect x="16" y="62" width="40" height="8" rx="4" fill="#0e3a4a" opacity=".55"/>
-        <text x="40" y="0" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#d7e6ea">regras</text>
-      </g>
+        <g class="node" transform="translate(110 80)"><rect width="120" height="64" rx="14"/><text x="60" y="30" text-anchor="middle">Regra</text><text class="s" x="60" y="48" text-anchor="middle">em código</text></g>
+        <g class="node" transform="translate(280 80)"><rect width="120" height="64" rx="14"/><text x="60" y="30" text-anchor="middle">IA</text><text class="s" x="60" y="48" text-anchor="middle">lê o documento</text></g>
+        <g class="node h" transform="translate(450 80)"><rect width="120" height="64" rx="14"/><text x="60" y="30" text-anchor="middle">Pessoa</text><text class="s" x="60" y="48" text-anchor="middle">decide</text></g>
 
-      <!-- IA -->
-      <g transform="translate(290 190)">
-        <ellipse cx="40" cy="96" rx="38" ry="7" fill="#06232d" opacity=".5"/>
-        <circle cx="40" cy="40" r="40" fill="#f3f8f9"/>
-        <path d="M40 0 a40 40 0 0 1 0 80 z" fill="#dbe8ec"/>
-        <circle cx="26" cy="30" r="6" fill="#0e3a4a"/>
-        <circle cx="54" cy="30" r="6" fill="#0e3a4a"/>
-        <circle cx="40" cy="56" r="7" fill="#ff6b4a"/>
-        <path d="M26 30 L40 56 L54 30 M26 30 H54" stroke="#0e3a4a" stroke-width="3" fill="none"/>
-        <text x="40" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#d7e6ea">IA onde interpreta</text>
-      </g>
+        <text class="tag" x="180" y="214">aprova · rejeita</text>
+        <text class="tag" x="350" y="214">resolve com evidência</text>
+        <text class="tag" x="520" y="214">aprova · rejeita</text>
 
-      <!-- revisão humana -->
-      <g transform="translate(420 236)">
-        <ellipse cx="34" cy="122" rx="40" ry="7" fill="#06232d" opacity=".5"/>
-        <circle cx="34" cy="26" r="20" fill="#ffd2c4"/>
-        <path d="M14 22 a20 20 0 0 1 40 0 a26 14 0 0 0 -40 0z" fill="#10171c"/>
-        <path d="M-4 116 C-4 70 10 56 34 56 S72 70 72 116 Z" fill="#f3f8f9"/>
-        <path d="M34 56 C58 56 72 70 72 116 H34 Z" fill="#dbe8ec"/>
-        <circle cx="56" cy="76" r="17" fill="url(#g2)"/>
-        <path d="M48 76 l6 6 l11 -12" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="34" y="146" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#d7e6ea">pessoa decide</text>
-      </g>
-
-      <!-- resultado medido -->
-      <g transform="translate(400 70)">
-        <rect x="0" y="0" width="128" height="104" rx="16" fill="#0a2a36" stroke="#ffffff" stroke-opacity=".18"/>
-        <rect x="18" y="60" width="16" height="26" rx="4" fill="#5c8a98"/>
-        <rect x="42" y="48" width="16" height="38" rx="4" fill="#5c8a98"/>
-        <rect x="66" y="36" width="16" height="50" rx="4" fill="#7fb0be"/>
-        <rect x="90" y="18" width="16" height="68" rx="4" fill="url(#g2)"/>
-        <text x="64" y="126" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#d7e6ea">medido antes e depois</text>
-      </g>
-
-      <circle class="dot" r="7" fill="#ff6b4a"><animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#trilho"/></animateMotion></circle>
-    </svg>
+        <text class="tag c" x="120" y="352">Registro: origem e hora de cada decisão</text>
+      </svg>
+      <figcaption class="cap">A maioria dos casos termina na regra. Só o que continua incerto segue adiante.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="figs" aria-label="Números da carreira">
   <div class="wrap">
-    <div class="fig"><b>~20 <em>anos</em></b><span>em crédito, cobrança e operações</span></div>
+    <div class="fig"><b>~20<em>anos</em></b><span>em crédito, cobrança e operações</span></div>
     <div class="fig"><b>18</b><span>líderes sêniores no time atual, entre gerentes e coordenadores</span></div>
     <div class="fig"><b>R$ 200M</b><span>de carteira sob a operação atual, aproximadamente</span></div>
     <div class="fig"><b>150+</b><span>pessoas lideradas na Verisure, com carteira de R$ 500M+</span></div>
@@ -249,10 +230,10 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
 <section class="band" id="trajetoria">
   <div class="wrap">
     <div class="head">
-      <h2>Gestor de operação que aprendeu a programar, não o contrário</h2>
+      <div><p class="label">Trajetória</p><h2>Gestor de operação que aprendeu a programar, não o contrário</h2></div>
       <p class="lead">Minha carreira é cobrança, crédito e operação de ponta a ponta. A tecnologia entrou para resolver problemas que eu já conhecia por dentro: retrabalho, fila parada, decisão sem número.</p>
     </div>
-    <div class="steps">
+    <div class="line">
       <div class="step">
         <div class="when">QuintoAndar<small>Gerente Sênior de Operações</small></div>
         <div>
@@ -279,29 +260,29 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
   </div>
 </section>
 
-<section class="band work" id="trabalho">
+<section class="band alt" id="trabalho">
   <div class="wrap">
     <div class="head">
-      <h2>O que faço hoje</h2>
+      <div><p class="label">O que faço</p><h2>O que faço hoje</h2></div>
       <p class="lead">Junto três coisas que raramente andam juntas: gestão de operação grande, método para atacar a causa do problema e capacidade de construir a automação eu mesmo.</p>
     </div>
     <div class="cols">
-      <article class="col">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#0e3a4a"/><circle cx="34" cy="18" r="6" fill="#ff6b4a"/><path d="M4 40c0-9 5-14 12-14s12 5 12 14z" fill="#0e3a4a"/><path d="M24 40c1-8 5-12 10-12s10 4 10 12z" fill="#ff6b4a" opacity=".85"/></svg>
+      <article class="card col">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg></div>
         <h3>Liderança de operação</h3>
         <p>Times de gestores e coordenadores, metas por etapa do processo e indicadores que mostram onde a fila trava.</p>
         <ul><li>Crédito, cobrança e recuperação</li><li>Operação jurídica e contencioso de massa</li><li>Gestão de escritórios terceirizados por SLA</li></ul>
       </article>
-      <article class="col">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="30" rx="8" fill="#0e3a4a"/><rect x="10" y="14" width="28" height="13" rx="4" fill="#ff6b4a"/><circle cx="18" cy="20.5" r="2.5" fill="#10171c"/><circle cx="30" cy="20.5" r="2.5" fill="#10171c"/><rect x="14" y="40" width="20" height="4" rx="2" fill="#0e3a4a"/></svg>
+      <article class="card col mid">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 21h6M12 17v4"/><circle cx="9.5" cy="11" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/></svg></div>
         <h3>Automação com IA para o jurídico</h3>
         <p>Pipelines que decidem sozinhos os casos claros e mandam os duvidosos para revisão, com cada decisão registrada.</p>
         <ul><li>Auditoria de despesas jurídicas</li><li>Consulta processual em massa nos tribunais</li><li>Estudos com dados públicos do Judiciário</li></ul>
-        <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA</a>
+        <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA <span aria-hidden="true">→</span></a>
         <div class="chips"><span>Python</span><span>SQL e Trino</span><span>Apps Script</span><span>Playwright</span><span>KNIME</span><span>DAX</span></div>
       </article>
-      <article class="col">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="18" width="44" height="12" rx="4" fill="#10171c"/><rect x="18" y="13" width="12" height="22" rx="4" fill="#0e3a4a" stroke="#ff6b4a" stroke-width="2"/><path d="M20 35l-5 11M28 35l5 11" stroke="#10171c" stroke-width="5" stroke-linecap="round"/></svg>
+      <article class="card col">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
         <h3>Método antes da ferramenta</h3>
         <p>Certificado <strong>Lean Six Sigma Black Belt</strong> pela FM2S. Primeiro entendo e enxugo o processo, depois automatizo, e meço antes e depois.</p>
         <ul><li>Mapa do processo e causa raiz</li><li>Regra de negócio vira código previsível</li><li>IA só onde precisa interpretar</li></ul>
@@ -313,33 +294,39 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
 <section class="band" id="publicacoes">
   <div class="wrap">
     <div class="head">
-      <h2>Onde publico, o que construo por fora</h2>
+      <div><p class="label">Publicações e projetos</p><h2>Onde publico, o que construo por fora</h2></div>
       <p class="lead">O Radar é onde acompanho o que está funcionando em IA para cobrança. A Rotinai é a consultoria que montei com um sócio para levar esse jeito de automatizar para outras empresas.</p>
     </div>
-    <div class="pubs">
-      <article class="pub radar">
-        <span class="tag">Newsletter</span>
+    <div class="bento">
+      <article class="card b-radar">
+        <span class="kind">Newsletter</span>
         <h3>Radar IA em Cobrança</h3>
         <p>Curadoria de evidências sobre agentes de IA em cobrança: casos comerciais, experimentos propostos e notas de governança, separando promessa de fornecedor de validação independente.</p>
-        <a class="btn go" data-link="radar" href="https://radar.caioschultz.com.br/">Ler as edições</a>
+        <a class="btn pri" data-link="radar" href="https://radar.caioschultz.com.br/">Ler as edições <span class="ar" aria-hidden="true">→</span></a>
       </article>
-      <article class="pub rot" id="rotinai">
-        <span class="tag">Consultoria</span>
+      <article class="card b-rot" id="rotinai">
+        <span class="kind">Consultoria</span>
         <h3>Rotinai · IA para operações</h3>
         <p>Agentes e automações para financeiro, atendimento, cobrança, jurídico e RH. Cada processo automatizado tem dono, número para medir e revisão humana onde importa.</p>
         <p class="soon" data-soon="rotinai">Site em breve.</p>
       </article>
-      <article class="pub tool">
-        <span class="tag">Ferramenta aberta</span>
+      <article class="card b-tool">
+        <span class="kind">Ferramenta aberta</span>
         <h3>Imposto Certo</h3>
+        <div class="regs" aria-hidden="true"><span>Nano</span><span>Autônomo</span><span>MEI</span><span>Simples</span><span>Presumido</span></div>
         <p>Calculadora para prestador de serviço sem funcionários: compara Nanoempreendedor, Autônomo, MEI, Simples Nacional e Lucro Presumido já com a reforma tributária, a cidade do serviço e o pró-labore. É uma estimativa, não substitui um contador.</p>
-        <a class="btn go" href="imposto-certo/">Fazer a simulação</a>
+        <a class="btn" href="imposto-certo/">Fazer a simulação <span class="ar" aria-hidden="true">→</span></a>
       </article>
-      <article class="pub tool">
-        <span class="tag">Artigo</span>
+      <article class="card b-art">
+        <span class="kind">Artigo</span>
         <h3>Despejo arbitral nas varas cíveis</h3>
+        <div class="minibars" aria-hidden="true">
+          <div><i style="width:59%"></i><b>237 dias</b></div>
+          <div><i class="c" style="width:83%"></i><b>334 dias</b></div>
+          <div><i class="c" style="width:100%"></i><b>403 dias</b></div>
+        </div>
         <p>Com a Res. 1.037/2026 do TJSP, o cumprimento de sentença arbitral de despejo vai para as varas cíveis. Os dados públicos do CNJ indicam execuções de 41% a 70% mais longas nas cíveis da capital, e o texto mostra o que isso muda no planejamento.</p>
-        <a class="btn go" href="tempo-de-execucao/">Ler o artigo</a>
+        <a class="btn" href="tempo-de-execucao/">Ler o artigo <span class="ar" aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
@@ -348,11 +335,12 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
 <section class="band talk" id="contato">
   <div class="wrap">
     <div>
+      <p class="label">Contato</p>
       <h2>Vamos conversar</h2>
       <p>Aberto a conversas sobre diretoria de operações e jurídico operacional, inclusive em empresas de tecnologia, e a trocar experiências sobre IA aplicada à operação.</p>
     </div>
     <div class="cta">
-      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn</a>
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -379,11 +367,41 @@ h3{font-size:21px;font-weight:700;line-height:1.2}
   const soon = document.querySelector('[data-soon="rotinai"]');
   if (CONFIG.rotinai && soon) {
     const a = document.createElement("a");
-    a.className = "btn go";
+    a.className = "btn";
     a.href = CONFIG.rotinai;
     a.textContent = "Conhecer a Rotinai";
     soon.replaceWith(a);
   }
+
+  // Fecha o menu do celular ao escolher um item
+  for (const a of document.querySelectorAll(".mob nav a")) a.addEventListener("click", () => a.closest("details").open = false);
+
+  // Casos andando pelo fluxo: a maioria sai na regra, alguns na IA, poucos chegam à pessoa
+  const svg = document.getElementById("flow");
+  const NS = "http://www.w3.org/2000/svg";
+  const dots = [
+    ["pa", "dotc", 6, 0], ["pa", "dotc", 6, 1.2], ["pa", "dotc", 6, 2.4], ["pa", "dotc", 6, 3.6], ["pa", "dotc", 6, 4.8],
+    ["pb", "dotc", 7, 1.8], ["pb", "dotc", 7, 5.3],
+    ["pc", "dotk", 8, 3.1]
+  ];
+  const layer = document.getElementById("dots");
+  for (const [p, d, dur, begin] of dots) {
+    const u = document.createElementNS(NS, "use");
+    u.setAttribute("href", "#" + d);
+    const m = document.createElementNS(NS, "animateMotion");
+    m.setAttribute("dur", dur + "s");
+    m.setAttribute("begin", begin + "s");
+    m.setAttribute("repeatCount", "indefinite");
+    const mp = document.createElementNS(NS, "mpath");
+    mp.setAttribute("href", "#" + p);
+    m.appendChild(mp);
+    u.appendChild(m);
+    layer.appendChild(u);
+  }
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const sync = () => still.matches ? (svg.pauseAnimations(), svg.setCurrentTime(4)) : svg.unpauseAnimations();
+  sync();
+  still.addEventListener("change", sync);
 }
 </script>
 </body>

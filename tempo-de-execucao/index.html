@@ -16,111 +16,87 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="theme-color" content="#0e3a4a">
+<meta name="theme-color" content="#04141a">
 <meta property="og:site_name" content="Caio Schultz">
-<meta property="og:image" content="https://caioschultz.com.br/assets/og/caio-schultz.png">
+<meta property="og:image" content="https://caioschultz.com.br/assets/og/tempo-de-execucao.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Caio Schultz: operações, cobrança e IA">
+<meta property="og:image:alt" content="Despejo arbitral nas varas cíveis: prazos de 41% a 70% maiores">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(34px,4.8vw,54px);font-weight:800;letter-spacing:-.02em}
-h2{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.01em}
-h3{font-size:19px;font-weight:700;line-height:1.25}
-.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-
-/* abertura */
-.top{background:var(--field);color:var(--on)}
-.top .crumb{color:var(--onsoft);font-size:15px;margin-bottom:16px}
-.top .crumb a{color:var(--on)}
-.top h1{max-width:22ch}
-.top .sum{margin-top:20px;font-size:clamp(18px,1.7vw,21px);color:var(--on);max-width:64ch}
-.top .meta{margin-top:16px;color:var(--onsoft);font-size:15px;max-width:72ch}
+.open h1{max-width:24ch}
 
 /* gráfico */
-.chart{background:var(--field2);color:var(--on);padding-block:clamp(28px,4vw,48px)}
-.chart h2{font-size:clamp(22px,2.4vw,28px)}
-.chart .sub{color:var(--onsoft);font-size:15px;margin-top:6px;max-width:80ch}
-.bars{display:grid;gap:14px;margin-top:22px}
-.bar{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:6px 20px;align-items:center}
+.chart{background:var(--bg2);border-block:1px solid var(--line);padding:clamp(36px,5vw,72px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.chart h2{font-size:clamp(24px,2.6vw,34px)}
+.chart .sub{color:var(--mut);font-size:15.5px;margin-top:10px;max-width:80ch}
+.bars{display:grid;gap:22px;margin-top:32px}
+.bar{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 28px;align-items:center}
 .bar .nm{font-weight:600}
-.bar .nm small{display:block;font-weight:400;color:var(--onsoft);font-size:14px}
-.track{display:flex;align-items:center;gap:12px}
-.track i{display:block;height:28px;border-radius:8px;background:#ffffff40;flex:none}
-.track i.c{background:var(--coral)}
-.track b{font:800 22px/1 Archivo,sans-serif;white-space:nowrap}
-.track b span{font:600 15px Inter,sans-serif;color:var(--onsoft);margin-left:6px}
-.track b span.c{color:#ffb29f}
+.bar .nm small{display:block;font-weight:400;color:var(--dim);font-size:14px}
+.track{display:flex;align-items:center;gap:14px}
+.track i{display:block;height:34px;border-radius:10px;background:linear-gradient(90deg,#123f4d,#2a8d95);flex:none}
+.track i.c{background:linear-gradient(90deg,#9c3a24,var(--coral));box-shadow:0 10px 30px -12px #ff6b4a99}
+.track b{font:300 clamp(28px,3vw,38px)/1 var(--disp);letter-spacing:-.03em;white-space:nowrap}
+.track b span{font:600 15px var(--text);letter-spacing:0;color:var(--mut);margin-left:8px}
+.track b span.c{color:var(--coral2)}
 @media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
-.src{margin-top:18px;color:var(--onsoft);font-size:14px;max-width:90ch}
-
-/* corpo */
-.body .wrap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-.toc{position:sticky;top:88px;display:grid;gap:2px;font-size:15px}
-.toc a{text-decoration:none;color:var(--soft);padding:8px 10px;border-radius:8px;border-left:2px solid var(--line)}
-.toc a:hover{color:var(--ink);border-left-color:var(--coral)}
-@media(max-width:900px){.body .wrap{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.toc a{flex:none;border:1px solid var(--line);border-radius:999px;white-space:nowrap}}
-article{max-width:72ch}
-article section{padding-block:22px;border-top:1px solid var(--line)}
-article section:first-child{border-top:0;padding-top:0}
-article h2{margin-bottom:14px}
-article p+p,article p+ul,article ul+p,article p+.range,article .range+p{margin-top:12px}
-article p,article li{color:var(--soft)}
-article strong{color:var(--ink)}
-article ul{padding-left:20px;margin:0}
-article li{margin:6px 0}
+.src{margin-top:26px;color:var(--dim);font-size:14px;max-width:90ch}
 
 /* faixas vara a vara */
-.range{background:var(--mist);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+article p+.range,article .range+p{margin-top:16px}
+.range{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:12px}
 .rrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
 .rrow span{color:var(--ink);font-weight:600}
-.scale{position:relative;height:22px;background:var(--bg);border-radius:6px}
-.scale i{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--field)}
+.scale{position:relative;height:24px;background:#04141a;border:1px solid var(--line);border-radius:8px}
+.scale i{position:absolute;top:4px;bottom:4px;border-radius:5px;background:var(--cyan)}
 .scale i.c{background:var(--coral)}
-.scale em{position:absolute;top:26px;font-style:normal;font-size:13px;color:var(--soft);transform:translateX(-50%)}
-.rrow + .rrow{margin-top:14px}
-.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-left:162px}
+.rrow + .rrow{margin-top:10px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);padding-left:162px}
 @media(max-width:520px){.rrow{grid-template-columns:minmax(0,1fr)}.axis{padding-left:0}}
 
 /* implicações */
-.use{background:var(--mist)}
-.ugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.use{background:var(--bg2)}
+.ugrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 @media(max-width:900px){.ugrid{grid-template-columns:minmax(0,1fr)}}
-.u{background:var(--bg);border-radius:16px;padding:22px}
-.u b{display:block;font:700 18px Archivo,sans-serif}
-.u p{color:var(--soft);margin-top:8px;font-size:16px}
-.use .lead{color:var(--soft);max-width:66ch;margin-top:12px}
-
-.talk{background:var(--field);color:var(--on)}
-.talk .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:center}
-.talk p{color:var(--onsoft);margin-top:12px;max-width:56ch}
-.talk .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
-.talk .btn:not(.pri){color:var(--on)}
-@media(max-width:820px){.talk .wrap{grid-template-columns:minmax(0,1fr)}.talk .cta{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.u{background:linear-gradient(180deg,#0e313d,#0a2630);border:1px solid var(--line);border-radius:20px;padding:24px}
+.u b{display:block;font:600 19px/1.25 var(--disp)}
+.u p{color:var(--mut);margin-top:8px;font-size:16px}
+.use .lead{margin-top:14px;max-width:66ch}
 </style>
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="wrap">
     <a class="brand" href="../"><i>CS</i>Caio Schultz</a>
-    <nav aria-label="Navegação">
+    <nav class="menu" aria-label="Navegação">
       <a href="../">Início</a>
+      <a href="../auditoria-com-ia/">Método</a>
+      <a href="../imposto-certo/">Imposto Certo</a>
+      <a aria-current="page" href="../tempo-de-execucao/">Artigo</a>
       <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar</a>
-      <a href="#contato">Contato</a>
+      <a class="go" href="#contato">Contato</a>
     </nav>
+    <details class="mob">
+      <summary aria-label="Abrir menu">Menu</summary>
+      <nav aria-label="Navegação">
+        <a href="../">Início</a>
+        <a href="../auditoria-com-ia/">Método</a>
+        <a href="../imposto-certo/">Imposto Certo</a>
+        <a aria-current="page" href="../tempo-de-execucao/">Artigo</a>
+        <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<section class="band top">
+<section class="band open">
   <div class="wrap">
     <p class="crumb"><a href="../">Início</a> · Artigo</p>
     <h1>Despejo arbitral nas varas cíveis: os dados públicos apontam prazos de 41% a 70% maiores</h1>
@@ -223,11 +199,12 @@ article li{margin:6px 0}
 <section class="band talk" id="contato">
   <div class="wrap">
     <div>
+      <p class="label">Contato</p>
       <h2>Está medindo o mesmo efeito?</h2>
       <p>Se você opera despejo ou cobrança judicial em São Paulo e está acompanhando a mudança de vara, gosto de comparar números e métodos.</p>
     </div>
     <div class="cta">
-      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn</a>
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
       <a class="btn" href="../">Voltar ao início</a>
     </div>
   </div>
@@ -239,5 +216,10 @@ article li{margin:6px 0}
     <span><a data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">LinkedIn</a> · <a data-link="radar" href="https://radar.caioschultz.com.br/">Radar IA em Cobrança</a></span>
   </div>
 </footer>
+<script>
+{
+  for (const a of document.querySelectorAll(".mob nav a")) a.addEventListener("click", () => a.closest("details").open = false);
+}
+</script>
 </body>
 </html>
