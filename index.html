@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Caio Schultz</title>
-<meta name="description" content="Caio Schultz: gerente sênior de operações, cerca de 20 anos em crédito, cobrança e operações, e automações com IA para operações jurídicas.">
+<meta name="description" content="Caio Schultz: operações jurídicas com IA (Legal Ops). Automação com regra em código, IA onde precisa interpretar e revisão humana, com 20 anos de operação por trás.">
 <link rel="canonical" href="https://caioschultz.com.br/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Caio Schultz · operações, cobrança e IA">
-<meta property="og:description" content="Cerca de 20 anos em crédito, cobrança e operações. Automações com IA para operações jurídicas, com regra clara e revisão humana.">
+<meta property="og:title" content="Caio Schultz · operações jurídicas com IA">
+<meta property="og:description" content="Legal Ops com IA: automação para jurídicos e escritórios, com regra clara, revisão humana e 20 anos de operação por trás.">
 <meta property="og:url" content="https://caioschultz.com.br/">
 <meta property="og:locale" content="pt_BR">
 <meta name="author" content="Caio Schultz">
@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://caioschultz.com.br/assets/og/caio-schultz.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Caio Schultz: operações, cobrança e IA">
+<meta property="og:image:alt" content="Caio Schultz: operações jurídicas com IA">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,30 @@
 .tag{font:500 12px var(--text);fill:var(--dim)}
 .tag.c{fill:var(--coral2)}
 @media(max-width:960px){.hero{min-height:0}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.96;letter-spacing:-.05em;max-width:11ch}
+.sub{font:300 clamp(22px,2.4vw,32px)/1.2 var(--disp);color:var(--mut);margin-top:16px;letter-spacing:-.02em}
+/* fato */
+.fact{border-top:1px solid var(--line);overflow:hidden}
+.fact::before{content:"";position:absolute;width:820px;height:820px;left:-300px;top:-380px;background:radial-gradient(closest-side,#ff6b4a26,transparent);pointer-events:none}
+.fact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.num{font:300 clamp(96px,16vw,220px)/.85 var(--disp);letter-spacing:-.06em;color:var(--coral)}
+.num span{font-size:.28em;letter-spacing:-.02em;color:var(--ink);margin-left:10px}
+.what{font:400 clamp(20px,2vw,26px)/1.3 var(--disp);letter-spacing:-.01em;margin-top:22px;max-width:30ch}
+.side p{color:var(--mut)}
+.side .src{font-size:13.5px;color:var(--dim);margin-top:10px}
+.cmp{display:grid;gap:12px;margin-bottom:24px}
+.cmp div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.cmp i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#123f4d,#2a8d95)}
+.cmp i.c{background:linear-gradient(90deg,#9c3a24,var(--coral))}
+.cmp b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.fact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.cmp div{grid-template-columns:minmax(0,1fr) 48px}.cmp span{grid-column:1/-1}}
+.b-met{grid-column:span 3}
+.b-art{grid-column:span 3;background:radial-gradient(80% 90% at 100% 0%,#ff6b4a26,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630)}
+#provas .b-radar{grid-column:span 6;min-height:0}
+#laboratorio .b-tool{grid-column:span 4}
+@media(max-width:960px){.b-met,.b-art,#provas .b-radar,#laboratorio .b-tool{grid-column:span 6}}
 
 /* números */
 .figs{border-block:1px solid var(--line);background:var(--bg2);padding-block:clamp(28px,4vw,52px)}
@@ -134,7 +158,7 @@
 .regs span{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid #ff6b4a40;color:#ffd2c7;background:#ff6b4a0d}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","knowsAbout":["Operações jurídicas","Legal Ops","Inteligência artificial","Automação de processos","Lean Six Sigma"],"sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
 </script>
 </head>
 <body>
@@ -143,24 +167,22 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><i>CS</i>Caio Schultz</a>
     <nav class="menu" aria-label="Seções">
+      <a href="#fato">O fato</a>
+      <a href="#como">Como ajudo</a>
+      <a href="#provas">O que já fiz</a>
       <a href="#trajetoria">Trajetória</a>
-      <a href="#trabalho">O que faço</a>
-      <a href="auditoria-com-ia/">Método</a>
-      <a href="imposto-certo/">Imposto Certo</a>
-      <a href="tempo-de-execucao/">Artigo</a>
-      <a href="#publicacoes">Radar e Rotinai</a>
-      <a class="go" href="#contato">Contato</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a class="go" href="#contato">Conversar</a>
     </nav>
     <details class="mob">
       <summary aria-label="Abrir menu">Menu</summary>
       <nav aria-label="Seções">
+        <a href="#fato">O fato</a>
+        <a href="#como">Como ajudo</a>
+        <a href="#provas">O que já fiz</a>
         <a href="#trajetoria">Trajetória</a>
-        <a href="#trabalho">O que faço</a>
-        <a href="auditoria-com-ia/">Método</a>
-        <a href="imposto-certo/">Imposto Certo</a>
-        <a href="tempo-de-execucao/">Artigo</a>
-        <a href="#publicacoes">Radar e Rotinai</a>
-        <a href="#contato">Contato</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#contato">Conversar</a>
       </nav>
     </details>
   </div>
@@ -169,16 +191,17 @@
 <section class="band hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="who"><span>Operações</span><span>Crédito e cobrança</span><span>Jurídico</span><span>IA</span></p>
-      <h1>Caio <span>Schultz</span></h1>
+      <p class="who"><span>Caio Schultz</span><span>Legal Ops</span><span>IA</span></p>
+      <h1>Operações jurídicas com IA.</h1>
+      <p class="sub">Com 20 anos de operação por trás.</p>
       <div class="three">
-        <p>Gerente Sênior de Operações na QuintoAndar, no time de Despejo e Jurídico.</p>
-        <p>Cerca de 20 anos em crédito, cobrança e operações, <span>liderando times grandes e carteiras de centenas de milhões de reais.</span></p>
-        <p>Construo automações com IA para operações jurídicas: <span>regra de negócio em código, IA onde precisa interpretar e uma pessoa decidindo o que importa.</span></p>
+        <p>Ajudo jurídicos e escritórios a automatizar <span>sem perder o controle do que acontece com cada caso.</span></p>
+        <p>Regra de negócio em código, IA onde precisa interpretar <span>e uma pessoa decidindo o que importa.</span></p>
+        <p>Cada decisão fica registrada: <span>quem decidiu, quando e por quê.</span></p>
       </div>
       <div class="cta">
-        <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Conectar no LinkedIn <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn" data-link="radar" href="https://radar.caioschultz.com.br/">Ler o Radar</a>
+        <a class="btn pri" href="#contato">Conversar 30 minutos <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn" href="#provas">Ver o que já fiz</a>
       </div>
     </div>
 
@@ -218,16 +241,95 @@
   </div>
 </section>
 
+<section class="band fact" id="fato" aria-label="Um dado público sobre o tempo do despejo">
+  <div class="wrap">
+    <div class="big">
+      <p class="label">Um dado público que pouca gente olhou</p>
+      <p class="num">403 <span>dias</span></p>
+      <p class="what">é o tempo médio de uma execução até a primeira baixa nas varas cíveis do Tatuapé. Nas Varas Empresariais da capital, são 237.</p>
+    </div>
+    <div class="side">
+      <div class="cmp" aria-label="Tempo médio até a primeira baixa, em dias">
+        <div><span>Varas Empresariais</span><i style="width:59%"></i><b>237</b></div>
+        <div><span>Cíveis do Foro Central</span><i class="c" style="width:83%"></i><b>334</b></div>
+        <div><span>Cíveis do Tatuapé</span><i class="c" style="width:100%"></i><b>403</b></div>
+      </div>
+      <p>Com a Res. 1.037/2026 do TJSP, o cumprimento de sentença arbitral de despejo vai para as varas cíveis. Eu uso dados públicos do CNJ para medir essa diferença antes que ela apareça no caixa.</p>
+      <a class="more" href="tempo-de-execucao/">Ler o estudo completo <span aria-hidden="true">→</span></a>
+      <p class="src">Fonte: CNJ, painel Justiça em Números, dados até 31/10/2026.</p>
+    </div>
+  </div>
+</section>
+
 <section class="figs" aria-label="Números da carreira">
   <div class="wrap">
     <div class="fig"><b>~20<em>anos</em></b><span>em crédito, cobrança e operações</span></div>
     <div class="fig"><b>18</b><span>líderes sêniores no time atual, entre gerentes e coordenadores</span></div>
     <div class="fig"><b>R$ 200M</b><span>de carteira sob a operação atual, aproximadamente</span></div>
-    <div class="fig"><b>150+</b><span>pessoas lideradas na Verisure, com carteira de R$ 500M+</span></div>
+    <div class="fig"><b>150+</b><span>pessoas lideradas na operação anterior, com carteira de R$ 500M+</span></div>
   </div>
 </section>
 
-<section class="band" id="trajetoria">
+<section class="band alt" id="como">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Como ajudo</p><h2>Do diagnóstico à automação, com uma pessoa no comando</h2></div>
+      <p class="lead">Junto três coisas que raramente andam juntas num jurídico: gestão de operação grande, método para atacar a causa do problema e capacidade de construir a automação eu mesmo.</p>
+    </div>
+    <div class="cols">
+      <article class="card col">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
+        <h3>Diagnóstico da operação</h3>
+        <p>Antes de qualquer IA, entender onde a fila trava, o que é regra e o que é julgamento. Certificado <strong>Lean Six Sigma Black Belt</strong> pela FM2S.</p>
+        <ul><li>Mapa do processo e causa raiz</li><li>Indicadores por etapa e linha de base</li><li>Gestão de escritórios terceirizados por SLA</li></ul>
+      </article>
+      <article class="card col mid">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 21h6M12 17v4"/><circle cx="9.5" cy="11" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/></svg></div>
+        <h3>Automação com IA e revisão humana</h3>
+        <p>Pipelines que decidem sozinhos os casos claros e mandam os duvidosos para revisão, com cada decisão registrada.</p>
+        <ul><li>Auditoria de despesas jurídicas</li><li>Consulta processual em massa nos tribunais</li><li>Contencioso de massa e operação de despejo</li></ul>
+        <div class="chips"><span>Python</span><span>SQL e Trino</span><span>Apps Script</span><span>Playwright</span><span>KNIME</span><span>DAX</span></div>
+      </article>
+      <article class="card col">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Dados públicos do Judiciário</h3>
+        <p>Estudos com dados do CNJ e dos tribunais para planejar prazo, caixa e provisão com número, não com impressão.</p>
+        <ul><li>Tempo de execução por vara e foro</li><li>Impacto de mudanças de competência</li><li>Benchmark para cobrar escritórios</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="provas">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">O que já fiz</p><h2>Prova, não promessa</h2></div>
+      <p class="lead">Três coisas abertas que mostram como eu trabalho. Leia, use e me diga onde discorda.</p>
+    </div>
+    <div class="bento">
+      <article class="card b-art">
+        <span class="kind">Estudo</span>
+        <h3>Despejo arbitral nas varas cíveis</h3>
+        <p>Os dados públicos do CNJ indicam execuções de 41% a 70% mais longas nas cíveis da capital do que nas Varas Empresariais. O texto mostra o que isso muda no planejamento.</p>
+        <a class="btn pri" href="tempo-de-execucao/">Ler o estudo <span class="ar" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card b-met">
+        <span class="kind">Método</span>
+        <h3>Auditoria jurídica com IA, com uma pessoa no comando</h3>
+        <p>Sete princípios para automatizar auditoria sem deixar a IA decidir sozinha o que mexe com dinheiro ou com processo.</p>
+        <a class="btn" href="auditoria-com-ia/">Ler o método <span class="ar" aria-hidden="true">→</span></a>
+      </article>
+      <article class="card b-radar">
+        <span class="kind">Newsletter</span>
+        <h3>Radar IA em Cobrança</h3>
+        <p>Curadoria de evidências sobre agentes de IA em cobrança: casos comerciais, experimentos propostos e notas de governança, separando promessa de fornecedor de validação independente.</p>
+        <a class="btn" data-link="radar" href="https://radar.caioschultz.com.br/">Ler as edições <span class="ar" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="trajetoria">
   <div class="wrap">
     <div class="head">
       <div><p class="label">Trajetória</p><h2>Gestor de operação que aprendeu a programar, não o contrário</h2></div>
@@ -235,23 +337,23 @@
     </div>
     <div class="line">
       <div class="step">
-        <div class="when">QuintoAndar<small>Gerente Sênior de Operações</small></div>
+        <div class="when">Hoje<small>Gerente Sênior de Operações</small></div>
         <div>
-          <p>No time de Despejo e Jurídico, lidero <strong>18 pessoas sêniores</strong>, entre gerentes e coordenadores, sobre uma carteira de <strong>cerca de R$ 200M</strong>. Além da gestão, desenho e mantenho automações com IA para a operação jurídica.</p>
+          <p>Numa operação jurídica de despejo, lidero <strong>18 pessoas sêniores</strong>, entre gerentes e coordenadores, sobre uma carteira de <strong>cerca de R$ 200M</strong>. Além da gestão, desenho e mantenho automações com IA para a operação jurídica.</p>
         </div>
       </div>
       <div class="step">
-        <div class="when">Verisure<small>Liderança de operações</small></div>
+        <div class="when">Antes<small>Liderança de operações</small></div>
         <div>
           <p>Liderei <strong>mais de 150 pessoas</strong> em operação, com carteira de <strong>R$ 500M+</strong>.</p>
           <div class="scale" aria-label="Escala das carteiras, em comparação">
-            <div><span>Verisure</span><i style="width:100%"></i></div>
-            <div><span>QuintoAndar</span><i class="c" style="width:40%"></i></div>
+            <div><span>Antes</span><i style="width:100%"></i></div>
+            <div><span>Hoje</span><i class="c" style="width:40%"></i></div>
           </div>
         </div>
       </div>
       <div class="step">
-        <div class="when">Antes disso<small>Crédito e cobrança</small></div>
+        <div class="when">Base<small>Crédito e cobrança</small></div>
         <div>
           <p>Cerca de 20 anos somados em crédito, cobrança e operações, com resultados documentados em <strong>redução de inadimplência e retenção</strong>.</p>
         </div>
@@ -260,56 +362,13 @@
   </div>
 </section>
 
-<section class="band alt" id="trabalho">
+<section class="band" id="laboratorio">
   <div class="wrap">
     <div class="head">
-      <div><p class="label">O que faço</p><h2>O que faço hoje</h2></div>
-      <p class="lead">Junto três coisas que raramente andam juntas: gestão de operação grande, método para atacar a causa do problema e capacidade de construir a automação eu mesmo.</p>
-    </div>
-    <div class="cols">
-      <article class="card col">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.4 5.5 5.8"/></svg></div>
-        <h3>Liderança de operação</h3>
-        <p>Times de gestores e coordenadores, metas por etapa do processo e indicadores que mostram onde a fila trava.</p>
-        <ul><li>Crédito, cobrança e recuperação</li><li>Operação jurídica e contencioso de massa</li><li>Gestão de escritórios terceirizados por SLA</li></ul>
-      </article>
-      <article class="card col mid">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="3"/><path d="M9 21h6M12 17v4"/><circle cx="9.5" cy="11" r="1.2"/><circle cx="14.5" cy="11" r="1.2"/></svg></div>
-        <h3>Automação com IA para o jurídico</h3>
-        <p>Pipelines que decidem sozinhos os casos claros e mandam os duvidosos para revisão, com cada decisão registrada.</p>
-        <ul><li>Auditoria de despesas jurídicas</li><li>Consulta processual em massa nos tribunais</li><li>Estudos com dados públicos do Judiciário</li></ul>
-        <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA <span aria-hidden="true">→</span></a>
-        <div class="chips"><span>Python</span><span>SQL e Trino</span><span>Apps Script</span><span>Playwright</span><span>KNIME</span><span>DAX</span></div>
-      </article>
-      <article class="card col">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/></svg></div>
-        <h3>Método antes da ferramenta</h3>
-        <p>Certificado <strong>Lean Six Sigma Black Belt</strong> pela FM2S. Primeiro entendo e enxugo o processo, depois automatizo, e meço antes e depois.</p>
-        <ul><li>Mapa do processo e causa raiz</li><li>Regra de negócio vira código previsível</li><li>IA só onde precisa interpretar</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="publicacoes">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="label">Publicações e projetos</p><h2>Onde publico, o que construo por fora</h2></div>
-      <p class="lead">O Radar é onde acompanho o que está funcionando em IA para cobrança. A Rotinai é a consultoria que montei com um sócio para levar esse jeito de automatizar para outras empresas.</p>
+      <div><p class="label">Laboratório</p><h2>O que construo por fora</h2></div>
+      <p class="lead">Projetos fora do jurídico, onde testo ideias e ferramentas.</p>
     </div>
     <div class="bento">
-      <article class="card b-radar">
-        <span class="kind">Newsletter</span>
-        <h3>Radar IA em Cobrança</h3>
-        <p>Curadoria de evidências sobre agentes de IA em cobrança: casos comerciais, experimentos propostos e notas de governança, separando promessa de fornecedor de validação independente.</p>
-        <a class="btn pri" data-link="radar" href="https://radar.caioschultz.com.br/">Ler as edições <span class="ar" aria-hidden="true">→</span></a>
-      </article>
-      <article class="card b-rot" id="rotinai">
-        <span class="kind">Consultoria</span>
-        <h3>Rotinai · IA para operações</h3>
-        <p>Agentes e automações para financeiro, atendimento, cobrança, jurídico e RH. Cada processo automatizado tem dono, número para medir e revisão humana onde importa.</p>
-        <p class="soon" data-soon="rotinai">Site em breve.</p>
-      </article>
       <article class="card b-tool">
         <span class="kind">Ferramenta aberta</span>
         <h3>Imposto Certo</h3>
@@ -317,16 +376,11 @@
         <p>Calculadora para prestador de serviço sem funcionários: compara Nanoempreendedor, Autônomo, MEI, Simples Nacional e Lucro Presumido já com a reforma tributária, a cidade do serviço e o pró-labore. É uma estimativa, não substitui um contador.</p>
         <a class="btn" href="imposto-certo/">Fazer a simulação <span class="ar" aria-hidden="true">→</span></a>
       </article>
-      <article class="card b-art">
-        <span class="kind">Artigo</span>
-        <h3>Despejo arbitral nas varas cíveis</h3>
-        <div class="minibars" aria-hidden="true">
-          <div><i style="width:59%"></i><b>237 dias</b></div>
-          <div><i class="c" style="width:83%"></i><b>334 dias</b></div>
-          <div><i class="c" style="width:100%"></i><b>403 dias</b></div>
-        </div>
-        <p>Com a Res. 1.037/2026 do TJSP, o cumprimento de sentença arbitral de despejo vai para as varas cíveis. Os dados públicos do CNJ indicam execuções de 41% a 70% mais longas nas cíveis da capital, e o texto mostra o que isso muda no planejamento.</p>
-        <a class="btn" href="tempo-de-execucao/">Ler o artigo <span class="ar" aria-hidden="true">→</span></a>
+      <article class="card b-rot" id="rotinai">
+        <span class="kind">Consultoria</span>
+        <h3>Rotinai · IA para operações</h3>
+        <p>Consultoria que montei com um sócio. Agentes e automações para financeiro, atendimento, cobrança, jurídico e RH. Cada processo automatizado tem dono, número para medir e revisão humana onde importa.</p>
+        <p class="soon" data-soon="rotinai">Site em breve.</p>
       </article>
     </div>
   </div>
@@ -335,12 +389,12 @@
 <section class="band talk" id="contato">
   <div class="wrap">
     <div>
-      <p class="label">Contato</p>
-      <h2>Vamos conversar</h2>
-      <p>Aberto a conversas sobre diretoria de operações e jurídico operacional, inclusive em empresas de tecnologia, e a trocar experiências sobre IA aplicada à operação.</p>
+      <p class="label">Conversar</p>
+      <h2>Quer isso no seu jurídico?</h2>
+      <p>Em 30 minutos a gente olha uma fila, um processo ou uma ideia de automação do seu time, e você sai sabendo por onde começar. Também estou aberto a conversas sobre diretoria de operações e operações jurídicas.</p>
     </div>
     <div class="cta">
-      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Falar pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Marcar pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
