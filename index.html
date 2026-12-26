@@ -115,21 +115,23 @@
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
 
-/* trajetória */
+/* trajetória: uma história em capítulos curtos */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .line{position:relative;display:grid;gap:0}
-.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--coral),var(--cyan) 60%,#ffffff10)}
-.step{position:relative;display:grid;grid-template-columns:minmax(170px,240px) minmax(0,1fr);gap:10px 40px;padding:0 0 clamp(28px,4vw,44px) 44px}
-.step::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
-.step:first-child::before{border-color:var(--coral);box-shadow:0 0 0 6px #ff6b4a1f}
-.when{font:500 24px/1.15 var(--disp);letter-spacing:-.02em}
-.when small{display:block;font:500 15px var(--text);color:var(--dim);margin-top:6px;letter-spacing:0}
-.step p{color:var(--mut);max-width:62ch}
+.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--coral),var(--cyan) 70%,#ffffff10)}
+.step{position:relative;padding:0 0 clamp(26px,3.6vw,40px) 44px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg2);border:2px solid var(--cyan)}
+.step:last-child::before{border-color:var(--coral);box-shadow:0 0 0 6px #ff6b4a1f}
+.when{font:500 22px/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:8px}
+.step p{color:var(--mut);max-width:58ch}
 .step strong{color:var(--ink);font-weight:600}
-.scale{margin-top:20px;display:grid;gap:10px;max-width:560px}
-.scale div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:14px;color:var(--mut)}
-.scale i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#1b5a6b,var(--cyan))}
-.scale i.c{background:linear-gradient(90deg,#b8442a,var(--coral))}
-@media(max-width:640px){.step{grid-template-columns:minmax(0,1fr);padding-left:36px}}
+.mirror{position:sticky;top:96px;border-radius:24px;padding:clamp(26px,3vw,40px);background:radial-gradient(90% 80% at 100% 0%,#ff6b4a2b,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630);border:1px solid #ff6b4a55}
+.mirror p{font:300 clamp(24px,2.6vw,34px)/1.25 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.mirror p + p{font:400 16.5px/1.6 var(--text);letter-spacing:0;color:var(--mut);margin-top:18px}
+.mirror .btn{margin-top:24px}
+@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.mirror{position:static}}
+@media(max-width:640px){.step{padding-left:36px}}
 
 /* o que faço */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -350,32 +352,37 @@
 <section class="band alt" id="trajetoria">
   <div class="wrap">
     <div class="head">
-      <div><p class="label">Trajetória</p><h2>Gestor de operação que aprendeu a programar, não o contrário</h2></div>
-      <p class="lead">Minha carreira é cobrança, crédito e operação de ponta a ponta. A tecnologia entrou para resolver problemas que eu já conhecia por dentro: retrabalho, fila parada, decisão sem número.</p>
+      <div><p class="label">Trajetória</p><h2>Eu não comecei pela tecnologia. Comecei pela fila.</h2></div>
+      <p class="lead">Por quase 20 anos, meu trabalho foi fazer operação funcionar: crédito, cobrança e, hoje, jurídico. A tecnologia veio depois, como resposta a problemas que eu via todos os dias.</p>
     </div>
-    <div class="line">
-      <div class="step">
-        <div class="when">Hoje<small>Gerente Sênior de Operações</small></div>
-        <div>
-          <p>Numa operação jurídica de despejo, lidero <strong>18 pessoas sêniores</strong>, entre gerentes e coordenadores, sobre uma carteira de <strong>cerca de R$ 200M</strong>. Além da gestão, desenho e mantenho automações com IA para a operação jurídica.</p>
+    <div class="story">
+      <div class="line">
+        <div class="step">
+          <p class="when">A fila</p>
+          <p>Crédito e cobrança ensinam rápido onde a operação dói: fila parada, retrabalho, decisão tomada sem número. Foi ali que aprendi a olhar primeiro para o processo.</p>
+        </div>
+        <div class="step">
+          <p class="when">As pessoas</p>
+          <p>Cheguei a liderar <strong>mais de 150 pessoas</strong>, com uma carteira de <strong>R$&nbsp;500M+</strong>. Quanto maior o time, mais eu via gente boa gastando o dia em tarefa repetida.</p>
+        </div>
+        <div class="step">
+          <p class="when">O código</p>
+          <p>Aprendi a programar para resolver problemas que eu já conhecia por dentro. Python, SQL, automação de planilha e de navegador, sem deixar de ser gestor de operação.</p>
+        </div>
+        <div class="step">
+          <p class="when">O método</p>
+          <p>A certificação <strong>Lean Six Sigma Black Belt</strong> me deu disciplina para o que eu já fazia na prática: entender e enxugar o processo antes de automatizar, e medir antes e depois.</p>
+        </div>
+        <div class="step">
+          <p class="when">Hoje</p>
+          <p>Numa operação jurídica de despejo, lidero <strong>18 pessoas sêniores</strong>, entre gerentes e coordenadores, sobre uma carteira de <strong>cerca de R$&nbsp;200M</strong>. E construo automações com IA em que a regra decide o que é claro e uma pessoa decide o que importa.</p>
         </div>
       </div>
-      <div class="step">
-        <div class="when">Antes<small>Liderança de operações</small></div>
-        <div>
-          <p>Liderei <strong>mais de 150 pessoas</strong> em operação, com carteira de <strong>R$ 500M+</strong>.</p>
-          <div class="scale" aria-label="Escala das carteiras, em comparação">
-            <div><span>Antes</span><i style="width:100%"></i></div>
-            <div><span>Hoje</span><i class="c" style="width:40%"></i></div>
-          </div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="when">Base<small>Crédito e cobrança</small></div>
-        <div>
-          <p>Cerca de 20 anos somados em crédito, cobrança e operações, com resultados documentados em <strong>redução de inadimplência e retenção</strong>.</p>
-        </div>
-      </div>
+      <aside class="mirror">
+        <p>Se você passa o dia apagando incêndio na operação, já tem a parte mais difícil: você sabe onde o processo trava.</p>
+        <p>A tecnologia é a parte que se aprende. Comecei sem saber programar e fui aprendendo um problema de cada vez. Se quiser trocar ideia sobre o seu, me chama.</p>
+        <a class="btn" href="#contato">Conversar <span class="ar" aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </div>
 </section>
