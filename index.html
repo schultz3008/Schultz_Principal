@@ -86,16 +86,29 @@
 #laboratorio .b-tool{grid-column:span 4}
 @media(max-width:960px){.b-met,.b-art,#provas .b-radar,#laboratorio .b-tool{grid-column:span 6}}
 
-/* números */
-.figs{border-block:1px solid var(--line);background:var(--bg2);padding-block:clamp(28px,4vw,52px)}
-.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fig{padding:10px clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
-.fig:first-child{border-left:0;padding-left:0}
-.fig b{display:block;font:300 clamp(44px,5.4vw,76px)/1 var(--disp);letter-spacing:-.045em}
-.fig b em{font-style:normal;color:var(--coral);font-size:.5em;letter-spacing:-.01em;margin-left:4px}
-.fig span{display:block;color:var(--mut);margin-top:12px;font-size:15px;max-width:26ch}
-@media(max-width:860px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 0}.fig:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:420px){.figs .wrap{grid-template-columns:minmax(0,1fr)}.fig{border-left:0;padding-left:0}}
+/* números: cartões com contagem e parallax; no celular, cartões que se empilham na rolagem */
+.figs{position:relative;overflow:clip;border-block:1px solid var(--line);background:var(--bg2);padding:clamp(56px,8vw,120px) max(5vw,16px,env(safe-area-inset-left,0px))}
+.figs .bg{position:absolute;inset:-20% 0;pointer-events:none;background:radial-gradient(40% 50% at 15% 30%,#ff6b4a22,transparent 70%),radial-gradient(45% 55% at 85% 70%,#3fd0c922,transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px;will-change:transform}
+.figs .wrap{position:relative}
+.figs .label{margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fig{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,2.4vw,30px);min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,#0e313d,#0a2630);border:1px solid var(--line2);box-shadow:0 30px 60px -30px #000;will-change:transform}
+.fig::before{content:attr(data-ghost);position:absolute;right:-6px;top:-18px;font:200 150px/1 var(--disp);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px #ffffff14;pointer-events:none}
+.fig.hot{border-color:#ff6b4a66;background:radial-gradient(90% 70% at 100% 0%,#ff6b4a33,transparent 65%),linear-gradient(180deg,#0e313d,#0a2630)}
+.fig b{position:relative;display:block;font:300 clamp(48px,5vw,76px)/1 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig b em{font-style:normal;color:var(--coral);font-size:.45em;letter-spacing:-.01em;margin-left:6px}
+.fig b .pre{font-size:.55em;color:var(--mut);margin-right:4px}
+.fig > span{position:relative;display:block;color:var(--mut);margin-top:14px;font-size:15.5px;max-width:28ch}
+.fig i.meter{position:relative;display:block;height:3px;border-radius:2px;margin-top:20px;background:#ffffff14;overflow:hidden}
+.fig i.meter::after{content:"";position:absolute;inset:0;width:var(--w,100%);background:linear-gradient(90deg,var(--cyan),var(--coral));transform-origin:left;transform:scaleX(var(--k,1));transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+  .grid{display:block}
+  .fig{position:sticky;top:calc(84px + var(--i)*14px);min-height:min(56vh,380px);margin-bottom:22px}
+  .fig:last-child{margin-bottom:0}
+  .fig b{font-size:clamp(64px,19vw,92px)}
+  .fig::before{font-size:190px}
+}
 
 /* cabeçalho de seção */
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
@@ -262,11 +275,15 @@
 </section>
 
 <section class="figs" aria-label="Números da carreira">
+  <div class="bg" data-speed="-.18" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="fig"><b>~20<em>anos</em></b><span>em crédito, cobrança e operações</span></div>
-    <div class="fig"><b>18</b><span>líderes sêniores no time atual, entre gerentes e coordenadores</span></div>
-    <div class="fig"><b>R$ 200M</b><span>de carteira sob a operação atual, aproximadamente</span></div>
-    <div class="fig"><b>150+</b><span>pessoas lideradas na operação anterior, com carteira de R$ 500M+</span></div>
+    <p class="label">Escala</p>
+    <div class="grid">
+      <div class="fig hot" style="--i:0" data-ghost="20" data-speed=".06"><b><span class="pre">~</span><span class="n" data-to="20">20</span><em>anos</em></b><span>em crédito, cobrança e operações</span><i class="meter" style="--w:100%"></i></div>
+      <div class="fig" style="--i:1" data-ghost="18" data-speed="-.04"><b><span class="n" data-to="18">18</span></b><span>líderes sêniores no time atual, entre gerentes e coordenadores</span><i class="meter" style="--w:60%"></i></div>
+      <div class="fig" style="--i:2" data-ghost="200" data-speed=".08"><b><span class="pre">R$</span><span class="n" data-to="200">200</span>M</b><span>de carteira sob a operação atual, aproximadamente</span><i class="meter" style="--w:40%"></i></div>
+      <div class="fig" style="--i:3" data-ghost="150" data-speed="-.02"><b><span class="n" data-to="150">150</span>+</b><span>pessoas lideradas na operação anterior, com carteira de R$ 500M+</span><i class="meter" style="--w:100%"></i></div>
+    </div>
   </div>
 </section>
 
@@ -456,6 +473,43 @@
   const sync = () => still.matches ? (svg.pauseAnimations(), svg.setCurrentTime(4)) : svg.unpauseAnimations();
   sync();
   still.addEventListener("change", sync);
+
+  // Números: contagem ao entrar na tela e parallax leve no computador
+  const figs = document.querySelector(".figs");
+  if (!still.matches && "IntersectionObserver" in window) {
+    const nums = [...figs.querySelectorAll(".n")];
+    const meters = [...figs.querySelectorAll(".meter")];
+    nums.forEach(n => n.textContent = "0");
+    meters.forEach(m => m.style.setProperty("--k", 0));
+    const countObs = new IntersectionObserver(es => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        countObs.unobserve(e.target);
+        const n = e.target.querySelector(".n"), to = +n.dataset.to, t0 = performance.now();
+        const tick = t => { const p = Math.min(1, (t - t0) / 1400), v = 1 - (1 - p) ** 3; n.textContent = Math.round(to * v); if (p < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick);
+        e.target.querySelector(".meter").style.setProperty("--k", 1);
+      }
+    }, { threshold: .35 });
+    figs.querySelectorAll(".fig").forEach(f => countObs.observe(f));
+    // Se algo falhar, os números finais voltam em 4 segundos
+    setTimeout(() => nums.forEach(n => { if (n.textContent === "0") n.textContent = n.dataset.to; }), 4000);
+
+    const movers = [...figs.querySelectorAll("[data-speed]")];
+    const wide = matchMedia("(min-width: 641px)");
+    let ticking = false;
+    const move = () => {
+      ticking = false;
+      const r = figs.getBoundingClientRect(), off = r.top + r.height / 2 - innerHeight / 2;
+      for (const el of movers) {
+        if (!wide.matches && el.classList.contains("fig")) { el.style.transform = ""; continue; }
+        el.style.transform = "translate3d(0," + (off * +el.dataset.speed).toFixed(1) + "px,0)";
+      }
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+    addEventListener("resize", move);
+    move();
+  }
 }
 </script>
 </body>
