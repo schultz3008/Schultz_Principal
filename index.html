@@ -64,74 +64,39 @@
 
 .hero h1{font-size:clamp(48px,7.4vw,104px);line-height:.96;letter-spacing:-.05em;max-width:11ch}
 .sub{font:300 clamp(22px,2.4vw,32px)/1.2 var(--disp);color:var(--mut);margin-top:16px;letter-spacing:-.02em}
-/* fato */
-.fact{border-top:1px solid var(--line);overflow:hidden}
-.fact::before{content:"";position:absolute;width:820px;height:820px;left:-300px;top:-380px;background:radial-gradient(closest-side,#ff6b4a26,transparent);pointer-events:none}
-.fact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.num{font:300 clamp(96px,16vw,220px)/.85 var(--disp);letter-spacing:-.06em;color:var(--coral)}
-.num span{font-size:.28em;letter-spacing:-.02em;color:var(--ink);margin-left:10px}
-.what{font:400 clamp(20px,2vw,26px)/1.3 var(--disp);letter-spacing:-.01em;margin-top:22px;max-width:30ch}
-.side p{color:var(--mut)}
-.side .src{font-size:13.5px;color:var(--dim);margin-top:10px}
-.cmp{display:grid;gap:12px;margin-bottom:24px}
-.cmp div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 48px;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
-.cmp i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#123f4d,#2a8d95)}
-.cmp i.c{background:linear-gradient(90deg,#9c3a24,var(--coral))}
-.cmp b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:860px){.fact .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.cmp div{grid-template-columns:minmax(0,1fr) 48px}.cmp span{grid-column:1/-1}}
-.b-met{grid-column:span 3}
-.b-art{grid-column:span 3;background:radial-gradient(80% 90% at 100% 0%,#ff6b4a26,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630)}
-#provas .b-radar{grid-column:span 6;min-height:0}
-#laboratorio .b-tool{grid-column:span 4}
-@media(max-width:960px){.b-met,.b-art,#provas .b-radar,#laboratorio .b-tool{grid-column:span 6}}
-
-/* números: cartões com contagem; parallax leve só no computador */
-.figs{position:relative;overflow:clip;border-block:1px solid var(--line);background:var(--bg2);padding:clamp(48px,7vw,104px) max(5vw,16px,env(safe-area-inset-left,0px))}
-.figs .bg{position:absolute;inset:-20% 0;pointer-events:none;background:radial-gradient(40% 50% at 15% 30%,#ff6b4a1f,transparent 70%),radial-gradient(45% 55% at 85% 70%,#3fd0c91f,transparent 70%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/48px 48px}
-.figs .wrap{position:relative}
-.figs .label{margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.fig{position:relative;overflow:hidden;border-radius:22px;padding:26px;min-height:240px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:44px;background:linear-gradient(180deg,#0e313d,#0a2630);border:1px solid var(--line2);transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.1,1)}
-.fig::before{content:attr(data-ghost);position:absolute;right:14px;top:6px;font:200 96px/1 var(--disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px #ffffff0f;pointer-events:none}
-.fig.hot{border-color:#ff6b4a66;background:radial-gradient(90% 70% at 100% 0%,#ff6b4a2b,transparent 65%),linear-gradient(180deg,#0e313d,#0a2630)}
-.fig b{position:relative;display:block;font:300 clamp(48px,4.6vw,72px)/1 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.fig b em{font-style:normal;color:var(--coral);font-size:.42em;letter-spacing:-.01em;margin-left:8px}
-.fig b .pre{font-size:.5em;color:var(--mut);letter-spacing:-.02em;margin-right:6px}
-.fig b .tilde{font-size:.7em;margin-right:2px}
-.fig > span{position:relative;display:block;color:var(--mut);margin:12px 0 22px;font-size:15.5px;max-width:28ch}
-.fig .meter{position:relative;display:block;height:3px;border-radius:2px;margin-top:auto;background:#ffffff14;overflow:hidden}
-.fig .meter::after{content:"";position:absolute;inset:0;width:var(--w,100%);background:linear-gradient(90deg,var(--cyan),var(--coral));transform-origin:left;transform:scaleX(var(--k,1));transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
-.figs.js .fig:not(.in){opacity:0;translate:0 24px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){
-  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
-  .fig{min-height:0;padding:24px 22px 22px}
-  .fig::before{display:none}
-  .fig b{font-size:clamp(56px,17vw,72px)}
-}
+/* caso real: antes e depois */
+.case .ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:stretch}
+.case .side{border-radius:24px;padding:clamp(22px,2.8vw,34px);border:1px solid var(--line2);background:linear-gradient(180deg,#0e313d,#0a2630);display:grid;gap:18px;align-content:start}
+.case .after{border-color:#3fd0c966;background:radial-gradient(90% 80% at 100% 0%,#3fd0c926,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630)}
+.case .tag{font-weight:600;font-size:14px;color:var(--dim)}
+.case .after .tag{color:var(--cyan)}
+.kpi b{display:block;font:300 clamp(40px,4.6vw,64px)/1 var(--disp);letter-spacing:-.045em;white-space:nowrap}
+.case .before .kpi b{color:#c9dade}
+.case .after .kpi b{color:var(--ink)}
+.kpi span{display:block;color:var(--mut);margin-top:8px;font-size:15.5px;max-width:32ch}
+.dots{display:flex;flex-wrap:wrap;gap:8px}
+.dots i{display:block;width:18px;height:18px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff1f}
+.before .dots i.on{background:#c9dade;border-color:#c9dade}
+.after .dots i.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 10px #3fd0c966}
+.case .arrow{align-self:center;font:300 40px var(--disp);color:var(--coral)}
+.case .note{margin-top:22px;color:var(--dim);font-size:14.5px;max-width:80ch}
+.case .note .more{margin:0 0 0 6px;min-height:0}
+@media(max-width:860px){.case .ba{grid-template-columns:minmax(0,1fr)}.case .arrow{justify-self:center;transform:rotate(90deg);line-height:1}}
 
 /* cabeçalho de seção */
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
 
-/* trajetória: uma história em capítulos curtos */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.line{position:relative;display:grid;gap:0}
-.line::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--coral),var(--cyan) 70%,#ffffff10)}
-.step{position:relative;padding:0 0 clamp(26px,3.6vw,40px) 44px}
-.step:last-child{padding-bottom:0}
-.step::before{content:"";position:absolute;left:0;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg2);border:2px solid var(--cyan)}
-.step:last-child::before{border-color:var(--coral);box-shadow:0 0 0 6px #ff6b4a1f}
-.when{font:500 22px/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:8px}
-.step p{color:var(--mut);max-width:58ch}
-.step strong{color:var(--ink);font-weight:600}
-.mirror{position:sticky;top:96px;border-radius:24px;padding:clamp(26px,3vw,40px);background:radial-gradient(90% 80% at 100% 0%,#ff6b4a2b,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630);border:1px solid #ff6b4a55}
-.mirror p{font:300 clamp(24px,2.6vw,34px)/1.25 var(--disp);letter-spacing:-.02em;color:var(--ink)}
-.mirror p + p{font:400 16.5px/1.6 var(--text);letter-spacing:0;color:var(--mut);margin-top:18px}
-.mirror .btn{margin-top:24px}
-@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.mirror{position:static}}
-@media(max-width:640px){.step{padding-left:36px}}
+/* trajetória em três atos */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:a}
+.act{position:relative;padding:28px 0 0;border-top:1px solid var(--line2)}
+.act::before{counter-increment:a;content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:2px solid var(--cyan)}
+.act.now::before{border-color:var(--coral);box-shadow:0 0 0 6px #ff6b4a1f}
+.act.now{border-top-color:#ff6b4a66}
+.when{font:500 24px/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:10px}
+.act p:not(.when){color:var(--mut);max-width:44ch}
+.act strong{color:var(--ink);font-weight:600}
+@media(max-width:860px){.acts{grid-template-columns:minmax(0,1fr);gap:28px}}
 
 /* o que faço */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -150,14 +115,29 @@
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips span{font-size:13.5px;padding:6px 12px;border-radius:999px;background:#ffffff0a;border:1px solid var(--line);color:#c9dade}
 
+/* laboratório */
+.lab{padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.labs .card{display:flex;flex-direction:column;gap:10px;padding:22px}
+.labs h3{font-size:21px}
+.labs p{font-size:15px}
+@media(max-width:760px){.labs{grid-template-columns:minmax(0,1fr)}}
+
+#contato h2{font-size:clamp(28px,3.4vw,44px);max-width:26ch}
+
 /* publicações */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
 .bento .card{display:flex;flex-direction:column;gap:14px;min-height:280px;overflow:hidden}
 .bento .card:hover{transform:translateY(-2px)}
+@media(max-width:640px){.bento .card{min-height:0}}
 .b-radar{grid-column:span 4;background:radial-gradient(70% 90% at 100% 0%,#3fd0c92b,transparent 60%),linear-gradient(180deg,#0f3541,#0a2630)}
 .b-rot{grid-column:span 2}
 .b-tool,.b-art{grid-column:span 3}
 @media(max-width:960px){.b-radar,.b-rot,.b-tool,.b-art{grid-column:span 6}}
+.b-met{grid-column:span 3}
+.b-art{background:radial-gradient(80% 90% at 100% 0%,#ff6b4a26,transparent 60%),linear-gradient(180deg,#0e313d,#0a2630)}
+#provas .b-radar{grid-column:span 6;min-height:0}
+@media(max-width:960px){.b-met,#provas .b-radar{grid-column:span 6}}
 .kind{font-weight:500;font-size:14px;color:var(--cyan)}
 .b-rot .kind,.b-art .kind{color:var(--coral2)}
 .card h3{font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.02em}
@@ -165,11 +145,14 @@
 .card .btn{margin-top:auto;align-self:flex-start}
 .soon{margin-top:auto;font-size:15px;color:var(--dim);font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .soon::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);animation:pulse 2s ease-in-out infinite}
-.minibars{display:grid;gap:8px;margin-top:4px}
-.minibars div{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:13px;color:var(--dim)}
-.minibars i{display:block;height:8px;border-radius:4px;background:#1b5a6b}
+.minibars{display:grid;gap:10px;margin-top:4px}
+.minibars div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;color:var(--dim)}
+.minibars span{flex:0 0 150px}
+.minibars em{flex:1 1 0;min-width:60px;display:block;height:8px;border-radius:4px;background:#ffffff10;overflow:hidden}
+.minibars i{display:block;height:100%;border-radius:4px;background:#2a8d95}
 .minibars i.c{background:var(--coral)}
-.minibars b{color:var(--ink);font-weight:500;text-align:right}
+.minibars b{flex:0 0 64px;color:var(--ink);font-weight:500;text-align:right}
+@media(max-width:480px){.minibars span{flex-basis:100%}}
 .regs{display:flex;flex-wrap:wrap;gap:8px}
 .regs span{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid #ff6b4a40;color:#ffd2c7;background:#ff6b4a0d}
 </style>
@@ -183,22 +166,20 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><i>CS</i>Caio Schultz</a>
     <nav class="menu" aria-label="Seções">
-      <a href="#fato">O fato</a>
+      <a href="#caso">Um caso real</a>
+      <a href="#trajetoria">Trajetória</a>
       <a href="#como">Como ajudo</a>
       <a href="#provas">O que já fiz</a>
-      <a href="#trajetoria">Trajetória</a>
-      <a href="#laboratorio">Laboratório</a>
       <a class="go" href="#contato">Conversar</a>
     </nav>
     <details class="mob">
       <summary aria-label="Abrir menu">Menu</summary>
       <nav aria-label="Seções">
-        <a href="#fato">O fato</a>
+        <a href="#caso">Um caso real</a>
+        <a href="#trajetoria">Trajetória</a>
         <a href="#como">Como ajudo</a>
         <a href="#provas">O que já fiz</a>
-        <a href="#trajetoria">Trajetória</a>
-        <a href="#laboratorio">Laboratório</a>
-        <a href="#contato">Conversar</a>
+          <a href="#contato">Conversar</a>
       </nav>
     </details>
   </div>
@@ -217,7 +198,7 @@
       </div>
       <div class="cta">
         <a class="btn pri" href="#contato">Conversar 30 minutos <span class="ar" aria-hidden="true">→</span></a>
-        <a class="btn" href="#provas">Ver o que já fiz</a>
+        <a class="btn" href="#caso">Ver um caso real</a>
       </div>
     </div>
 
@@ -257,40 +238,55 @@
   </div>
 </section>
 
-<section class="band fact" id="fato" aria-label="Um dado público sobre o tempo do despejo">
+<section class="band case" id="caso" aria-label="Um caso real de auditoria automatizada">
   <div class="wrap">
-    <div class="big">
-      <p class="label">Um dado público que pouca gente olhou</p>
-      <p class="num">403 <span>dias</span></p>
-      <p class="what">é o tempo médio de uma execução até a primeira baixa nas varas cíveis do Tatuapé. Nas Varas Empresariais da capital, são 237.</p>
+    <div class="head">
+      <div><p class="label">Um caso real</p><h2>Auditar despesa jurídica na mão é lento, e o que não dá tempo de ler passa direto.</h2></div>
+      <p class="lead">É aí que eu trabalho: automatizar a operação sem tirar a pessoa da decisão. A regra decide o que é claro, a IA lê o que é ambíguo e uma pessoa decide o resto.</p>
     </div>
-    <div class="side">
-      <div class="cmp" aria-label="Tempo médio até a primeira baixa, em dias">
-        <div><span>Varas Empresariais</span><i style="width:59%"></i><b>237</b></div>
-        <div><span>Cíveis do Foro Central</span><i class="c" style="width:83%"></i><b>334</b></div>
-        <div><span>Cíveis do Tatuapé</span><i class="c" style="width:100%"></i><b>403</b></div>
+    <div class="ba">
+      <div class="side before">
+        <p class="tag">Antes</p>
+        <div class="kpi"><b>2 pessoas</b><span>por uma semana a cada ciclo de auditoria</span></div>
+        <div class="kpi"><b>7 em 10</b><span>despesas passavam sem uma leitura concreta</span></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <p>Com a Res. 1.037/2026 do TJSP, o cumprimento de sentença arbitral de despejo vai para as varas cíveis. Eu uso dados públicos do CNJ para medir essa diferença antes que ela apareça no caixa.</p>
-      <a class="more" href="tempo-de-execucao/">Ler o estudo completo <span aria-hidden="true">→</span></a>
-      <p class="src">Fonte: CNJ, painel Justiça em Números, dados até 31/10/2026.</p>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="side after">
+        <p class="tag">Depois</p>
+        <div class="kpi"><b>Todo dia</b><span>a auditoria roda diariamente, sem esperar o ciclo</span></div>
+        <div class="kpi"><b>100%</b><span>das despesas lidas, com as pessoas cuidando dos casos duvidosos</span></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
     </div>
+    <p class="note">Auditoria das despesas cobradas por escritórios terceirizados numa operação jurídica. Sem nomes e sem valores, por confidencialidade. <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
-<section class="figs" aria-label="Números da carreira">
-  <div class="bg" aria-hidden="true"></div>
+<section class="band alt" id="trajetoria">
   <div class="wrap">
-    <p class="label">Escala</p>
-    <div class="grid">
-      <div class="fig hot" style="--i:0" data-ghost="20"><b><span class="pre tilde">~</span><span class="cnt" data-to="20">20</span><em>anos</em></b><span>em crédito, cobrança e operações</span><i class="meter" style="--w:100%"></i></div>
-      <div class="fig" style="--i:1" data-ghost="18"><b><span class="cnt" data-to="18">18</span></b><span>líderes sêniores no time atual, entre gerentes e coordenadores</span><i class="meter" style="--w:60%"></i></div>
-      <div class="fig" style="--i:2" data-ghost="200"><b><span class="pre">R$</span><span class="cnt" data-to="200">200</span>M</b><span>de carteira sob a operação atual, aproximadamente</span><i class="meter" style="--w:40%"></i></div>
-      <div class="fig" style="--i:3" data-ghost="150"><b><span class="cnt" data-to="150">150</span>+</b><span>pessoas lideradas na operação anterior, com carteira de R$ 500M+</span><i class="meter" style="--w:100%"></i></div>
+    <div class="head">
+      <div><p class="label">Trajetória</p><h2>Eu não comecei pela tecnologia. Comecei pela fila.</h2></div>
+      <p class="lead">Por quase 20 anos, meu trabalho foi fazer operação funcionar: crédito, cobrança e, hoje, jurídico. A tecnologia veio depois, como resposta a problemas que eu via todos os dias.</p>
+    </div>
+    <div class="acts">
+      <div class="act">
+        <p class="when">A fila</p>
+        <p>Crédito e cobrança ensinam rápido onde a operação dói: fila parada, retrabalho, decisão tomada sem número. Foi ali que aprendi a olhar primeiro para o processo.</p>
+      </div>
+      <div class="act">
+        <p class="when">As pessoas</p>
+        <p>Cheguei a liderar <strong>mais de 150 pessoas</strong>, com uma carteira de <strong>R$&nbsp;500M+</strong>. Quanto maior o time, mais eu via gente boa gastando o dia em tarefa repetida.</p>
+      </div>
+      <div class="act now">
+        <p class="when">A virada</p>
+        <p>Aprendi a programar para resolver problemas que eu já conhecia por dentro. Hoje, numa operação jurídica de despejo, lidero <strong>18 pessoas sêniores</strong> sobre uma carteira de <strong>cerca de R$&nbsp;200M</strong>, e construo automações com IA em que uma pessoa decide o que importa.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band alt" id="como">
+<section class="band" id="como">
   <div class="wrap">
     <div class="head">
       <div><p class="label">Como ajudo</p><h2>Do diagnóstico à automação, com uma pessoa no comando</h2></div>
@@ -320,16 +316,21 @@
   </div>
 </section>
 
-<section class="band" id="provas">
+<section class="band alt" id="provas">
   <div class="wrap">
     <div class="head">
       <div><p class="label">O que já fiz</p><h2>Prova, não promessa</h2></div>
-      <p class="lead">Três coisas abertas que mostram como eu trabalho. Leia, use e me diga onde discorda.</p>
+      <p class="lead">Três coisas abertas que mostram como eu penso. Leia, use e me diga onde discorda.</p>
     </div>
     <div class="bento">
       <article class="card b-art">
         <span class="kind">Estudo</span>
         <h3>Despejo arbitral nas varas cíveis</h3>
+        <div class="minibars" aria-label="Tempo médio até a primeira baixa, em dias">
+          <div><span>Varas Empresariais</span><em><i style="width:59%"></i></em><b>237 dias</b></div>
+          <div><span>Cíveis do Foro Central</span><em><i class="c" style="width:83%"></i></em><b>334 dias</b></div>
+          <div><span>Cíveis do Tatuapé</span><em><i class="c" style="width:100%"></i></em><b>403 dias</b></div>
+        </div>
         <p>Os dados públicos do CNJ indicam execuções de 41% a 70% mais longas nas cíveis da capital do que nas Varas Empresariais. O texto mostra o que isso muda no planejamento.</p>
         <a class="btn pri" href="tempo-de-execucao/">Ler o estudo <span class="ar" aria-hidden="true">→</span></a>
       </article>
@@ -349,77 +350,35 @@
   </div>
 </section>
 
-<section class="band alt" id="trajetoria">
+<section class="band talk" id="contato">
   <div class="wrap">
-    <div class="head">
-      <div><p class="label">Trajetória</p><h2>Eu não comecei pela tecnologia. Comecei pela fila.</h2></div>
-      <p class="lead">Por quase 20 anos, meu trabalho foi fazer operação funcionar: crédito, cobrança e, hoje, jurídico. A tecnologia veio depois, como resposta a problemas que eu via todos os dias.</p>
+    <div>
+      <p class="label">Conversar</p>
+      <h2>Se você passa o dia apagando incêndio na operação, já tem a parte mais difícil: você sabe onde o processo trava.</h2>
+      <p>A tecnologia é a parte que se aprende. Em 30 minutos a gente olha uma fila, um processo ou uma ideia de automação do seu time, e você sai sabendo por onde começar. Também estou aberto a conversas sobre diretoria de operações e operações jurídicas.</p>
     </div>
-    <div class="story">
-      <div class="line">
-        <div class="step">
-          <p class="when">A fila</p>
-          <p>Crédito e cobrança ensinam rápido onde a operação dói: fila parada, retrabalho, decisão tomada sem número. Foi ali que aprendi a olhar primeiro para o processo.</p>
-        </div>
-        <div class="step">
-          <p class="when">As pessoas</p>
-          <p>Cheguei a liderar <strong>mais de 150 pessoas</strong>, com uma carteira de <strong>R$&nbsp;500M+</strong>. Quanto maior o time, mais eu via gente boa gastando o dia em tarefa repetida.</p>
-        </div>
-        <div class="step">
-          <p class="when">O código</p>
-          <p>Aprendi a programar para resolver problemas que eu já conhecia por dentro. Python, SQL, automação de planilha e de navegador, sem deixar de ser gestor de operação.</p>
-        </div>
-        <div class="step">
-          <p class="when">O método</p>
-          <p>A certificação <strong>Lean Six Sigma Black Belt</strong> me deu disciplina para o que eu já fazia na prática: entender e enxugar o processo antes de automatizar, e medir antes e depois.</p>
-        </div>
-        <div class="step">
-          <p class="when">Hoje</p>
-          <p>Numa operação jurídica de despejo, lidero <strong>18 pessoas sêniores</strong>, entre gerentes e coordenadores, sobre uma carteira de <strong>cerca de R$&nbsp;200M</strong>. E construo automações com IA em que a regra decide o que é claro e uma pessoa decide o que importa.</p>
-        </div>
-      </div>
-      <aside class="mirror">
-        <p>Se você passa o dia apagando incêndio na operação, já tem a parte mais difícil: você sabe onde o processo trava.</p>
-        <p>A tecnologia é a parte que se aprende. Comecei sem saber programar e fui aprendendo um problema de cada vez. Se quiser trocar ideia sobre o seu, me chama.</p>
-        <a class="btn" href="#contato">Conversar <span class="ar" aria-hidden="true">→</span></a>
-      </aside>
+    <div class="cta">
+      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Marcar 30 minutos pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
-<section class="band" id="laboratorio">
+<section class="band lab" id="laboratorio">
   <div class="wrap">
-    <div class="head">
-      <div><p class="label">Laboratório</p><h2>O que construo por fora</h2></div>
-      <p class="lead">Projetos fora do jurídico, onde testo ideias e ferramentas.</p>
-    </div>
-    <div class="bento">
-      <article class="card b-tool">
+    <p class="label">Laboratório · projetos fora do jurídico</p>
+    <div class="labs">
+      <article class="card">
         <span class="kind">Ferramenta aberta</span>
         <h3>Imposto Certo</h3>
-        <div class="regs" aria-hidden="true"><span>Nano</span><span>Autônomo</span><span>MEI</span><span>Simples</span><span>Presumido</span></div>
         <p>Calculadora para prestador de serviço sem funcionários: compara Nanoempreendedor, Autônomo, MEI, Simples Nacional e Lucro Presumido já com a reforma tributária, a cidade do serviço e o pró-labore. É uma estimativa, não substitui um contador.</p>
         <a class="btn" href="imposto-certo/">Fazer a simulação <span class="ar" aria-hidden="true">→</span></a>
       </article>
-      <article class="card b-rot" id="rotinai">
+      <article class="card" id="rotinai">
         <span class="kind">Consultoria</span>
         <h3>Rotinai · IA para operações</h3>
         <p>Consultoria que montei com um sócio. Agentes e automações para financeiro, atendimento, cobrança, jurídico e RH. Cada processo automatizado tem dono, número para medir e revisão humana onde importa.</p>
         <p class="soon" data-soon="rotinai">Site em breve.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="band talk" id="contato">
-  <div class="wrap">
-    <div>
-      <p class="label">Conversar</p>
-      <h2>Quer isso no seu jurídico?</h2>
-      <p>Em 30 minutos a gente olha uma fila, um processo ou uma ideia de automação do seu time, e você sai sabendo por onde começar. Também estou aberto a conversas sobre diretoria de operações e operações jurídicas.</p>
-    </div>
-    <div class="cta">
-      <a class="btn pri" data-link="linkedin" href="https://www.linkedin.com/in/caioschultz/">Marcar pelo LinkedIn <span class="ar" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -482,41 +441,6 @@
   sync();
   still.addEventListener("change", sync);
 
-  // Números: cartões entram e contam ao aparecer; parallax do fundo só no computador
-  const figs = document.querySelector(".figs");
-  if (!still.matches && "IntersectionObserver" in window) {
-    const cards = [...figs.querySelectorAll(".fig")];
-    const nums = [...figs.querySelectorAll(".cnt")];
-    figs.classList.add("js");
-    nums.forEach(n => n.textContent = "0");
-    cards.forEach(c => c.querySelector(".meter").style.setProperty("--k", 0));
-    const show = (c, delay) => setTimeout(() => {
-      c.classList.add("in");
-      c.querySelector(".meter").style.setProperty("--k", 1);
-      const n = c.querySelector(".cnt"), to = +n.dataset.to, t0 = performance.now();
-      const tick = t => { const p = Math.min(1, (t - t0) / 1200), v = 1 - (1 - p) ** 3; n.textContent = Math.round(to * v); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, delay);
-    const seen = new IntersectionObserver(es => {
-      let i = 0;
-      for (const e of es) if (e.isIntersecting) { seen.unobserve(e.target); show(e.target, 90 * i++); }
-    }, { threshold: .25 });
-    cards.forEach(c => seen.observe(c));
-    // Garantia: se algo falhar, tudo aparece com os números finais
-    setTimeout(() => { cards.forEach(c => c.classList.add("in")); nums.forEach(n => { if (n.textContent === "0") n.textContent = n.dataset.to; }); }, 5000);
-
-    const bg = figs.querySelector(".bg"), wide = matchMedia("(min-width: 641px)");
-    let ticking = false;
-    const move = () => {
-      ticking = false;
-      if (!wide.matches) { bg.style.transform = ""; return; }
-      const r = figs.getBoundingClientRect(), off = r.top + r.height / 2 - innerHeight / 2;
-      bg.style.transform = "translate3d(0," + (off * -0.15).toFixed(1) + "px,0)";
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
-    addEventListener("resize", move);
-    move();
-  }
 }
 </script>
 </body>
