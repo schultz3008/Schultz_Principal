@@ -9,7 +9,7 @@ Site pessoal de Caio Schultz. HTML e CSS estáticos, sem etapa de build. O Radar
 ├── index.html                  página principal            → /
 ├── auditoria-com-ia/index.html texto de método             → /auditoria-com-ia/
 ├── imposto-certo/index.html    calculadora Imposto Certo   → /imposto-certo/
-├── tempo-de-execucao/index.html artigo sobre prazos de despejo → /tempo-de-execucao/
+├── tempo-de-execucao/index.html artigo sobre tempo de execução judicial → /tempo-de-execucao/
 ├── 404.html                    página de erro (usada automaticamente pelo Cloudflare Pages)
 ├── assets/
 │   ├── css/site.css            visual do site: cores, tipografia, topo, cartões e rodapé
