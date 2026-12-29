@@ -158,22 +158,22 @@
 /* Novo case de cobrança · identidade visual do portal */
 .cc-head{margin-bottom:30px}
 .collections-case{border-top:1px solid var(--line);background:radial-gradient(75% 50% at 80% 0%,#3fd0c90d,transparent 80%),var(--bg)}
-.cc-outcomes{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
-.cc-primary,.cc-minicard{background:linear-gradient(160deg,var(--pan2),var(--pan));border:1px solid var(--line2);border-radius:22px;padding:clamp(22px,3vw,36px)}
-.cc-primary{border:1px solid #3fd0c95c;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(90% 80% at 80% 0%,#3fd0c922,transparent 70%),linear-gradient(160deg,var(--pan2),var(--pan))}
+.cc-outcomes{display:grid;grid-template-columns:1fr;gap:14px}
+.cc-primary{border-radius:22px;padding:clamp(22px,3vw,36px)}
+.cc-primary{border:1px solid #3fd0c95c;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;background:radial-gradient(90% 80% at 80% 0%,#3fd0c922,transparent 70%),linear-gradient(160deg,var(--pan2),var(--pan))}
 .cc-kicker{color:var(--mut);font-weight:500;font-size:16px}
 .cc-primary>p{color:var(--mut);font-size:15px}
-.cc-before-after{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,24px);margin-top:22px;margin-bottom:18px;padding:0 0 22px;border-bottom:1px solid var(--line2)}
+.cc-before-after{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(10px,2vw,24px);margin-top:22px;margin-bottom:18px;padding:0 0 22px;width:min(100%,580px);border-bottom:1px solid var(--line2)}
 .cc-before-after small{display:block;color:var(--mut);font-size:14px;margin-bottom:7px}
 .cc-before-after b{font:300 clamp(48px,6vw,86px)/1.05 var(--disp);letter-spacing:-.045em;white-space:nowrap}
 .cc-before-after>span:nth-child(2){color:var(--coral);font-size:32px}.cc-before-after>span:last-child b{color:var(--cyan)}
 .cc-extra{margin-top:5px;color:var(--mut)!important;line-height:1.65}.cc-extra strong{font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--ink)}
-.cc-secondary{display:grid;gap:12px}
-.cc-minicard{padding:18px 24px;display:grid;gap:5px}
-.cc-minicard p{color:var(--mut);font-size:14px}
-.cc-minicard b{font:400 clamp(27px,3.1vw,42px)/1.1 var(--disp);letter-spacing:-.035em;color:var(--ink)}
+.cc-secondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#ffffff04;border:1px solid var(--line);border-radius:16px}
+.cc-minicard{padding:14px 18px;display:grid;gap:4px;min-width:0;border-right:1px solid var(--line)}.cc-minicard:last-child{border:0}
+.cc-minicard p{color:var(--mut);font-size:13px}
+.cc-minicard b{font:400 clamp(21px,2.5vw,30px)/1.1 var(--disp);letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
 .cc-minicard b span{color:var(--cyan);font-size:.7em}
-.cc-minicard small{font-size:13px;color:var(--mut)}
+.cc-minicard small{font-size:12px;color:var(--mut)}
 .cc-chart{margin-top:18px;max-width:none;box-shadow:none;background:linear-gradient(160deg,var(--pan2),var(--pan));border:1px solid var(--line2)}
 .cc-chart-title{font:500 clamp(15px,2vw,23px)/1.55 var(--text);color:var(--mut);margin:0 0 36px}
 .cc-stage-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,22px);align-items:start}
@@ -187,7 +187,6 @@
 .cc-stage-label small{font-size:clamp(10px,1.55vw,15px);color:var(--mut);line-height:1.3}
 .cc-caption{color:var(--mut);font-size:12px;margin-top:10px}
 @media(max-width:760px){.cc-chart{padding:16px 12px}.cc-chart-title{margin-bottom:30px}.cc-stage-label{min-height:65px}.cc-stage-bar b{bottom:calc(100% + 6px)}}
-.cc-digital{background:#3fd0c90b;border:1px solid #3fd0c93b;border-radius:18px;padding:clamp(18px,2.5vw,26px);display:grid;gap:14px;margin-top:18px}.cc-digital h3{font-size:clamp(21px,2.3vw,28px);margin:6px 0}.cc-digital p:not(.cc-phase){color:var(--mut);font-size:15px;max-width:80ch}.cc-digital-tags{display:flex;flex-wrap:wrap;gap:8px}.cc-digital-tags span{font-size:12px;background:#3fd0c910;border:1px solid #3fd0c951;border-radius:999px;padding:5px 10px;color:var(--cyan)}
 .cc-details{border:1px solid var(--line2);border-radius:18px;background:#ffffff05;margin-top:18px;overflow:hidden}
 .cc-details summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:clamp(18px,2.5vw,24px);min-height:65px}
 .cc-details summary::-webkit-details-marker{display:none}
@@ -207,7 +206,7 @@
 .cc-quote>span{font:300 48px/.9 var(--disp);color:var(--coral)}
 .cc-quote h3{font-weight:400;font-size:clamp(22px,2.5vw,30px)}
 .cc-quote p{color:var(--mut);font-size:15px;margin-top:12px}
-@media(max-width:760px){.cc-outcomes,.cc-decisions{grid-template-columns:1fr}.cc-primary{padding:22px}.cc-before-after b{font-size:clamp(45px,12vw,72px)}.cc-secondary{gap:8px}.cc-minicard{padding:16px 20px}.cc-decisions{padding:0 12px 12px}.cc-decisions article{padding:15px}.cc-quote{padding:16px 12px}.cc-quote>span{display:none}}
+@media(max-width:760px){.cc-outcomes,.cc-decisions{grid-template-columns:1fr}.cc-primary{padding:22px}.cc-before-after b{font-size:clamp(45px,12vw,72px)}.cc-secondary{grid-template-columns:1fr}.cc-minicard{padding:12px 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.cc-minicard b{grid-column:2;grid-row:1/3;font-size:clamp(20px,5vw,27px)}.cc-minicard small{grid-column:1;grid-row:2}.cc-decisions{padding:0 12px 12px}.cc-decisions article{padding:15px}.cc-quote{padding:16px 12px}.cc-quote>span{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","knowsAbout":["Operações jurídicas","Legal Ops","Inteligência artificial","Automação de processos","Lean Six Sigma"],"sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
@@ -229,7 +228,7 @@
     <nav class="menu" aria-label="Seções">
       <a href="#caso-cobranca">Casos reais</a>
       <a href="#trajetoria">Trajetória</a>
-      <a href="#como">Como ajudo</a>
+      <a href="#como">Áreas de atuação</a>
       <a href="#provas">Estudos e Radar</a>
       <a class="go" href="#contato">Conversar</a>
     </nav>
@@ -238,7 +237,7 @@
       <nav aria-label="Seções">
         <a href="#caso-cobranca">Casos reais</a>
         <a href="#trajetoria">Trajetória</a>
-        <a href="#como">Como ajudo</a>
+        <a href="#como">Áreas de atuação</a>
         <a href="#provas">Estudos e Radar</a>
           <a href="#contato">Conversar</a>
       </nav>
@@ -251,11 +250,11 @@
     <div>
       <p class="who"><span>Caio Schultz</span><span>Crédito e cobrança</span><span>Legal Ops</span><span>IA</span></p>
       <h1>IA na operação.</h1>
-      <p class="sub">Agentes e automações para crédito, cobrança e jurídico. Com 20 anos de experiência.</p>
+      <p class="sub">Agentes e automações em crédito, cobrança e jurídico. 20 anos de experiência.</p>
       <div class="three">
-        <p>Conecto dados, processos e IA para recuperar mais, reduzir retrabalho <span>e melhorar a experiência do cliente.</span></p>
-        <p>Regra de negócio em código, IA onde precisa interpretar <span>e revisão humana nas decisões que importam.</span></p>
-        <p>Prova, não promessa: <span>cada resultado tem indicador, evidência e responsabilidade.</span></p>
+        <p>Compartilho o que aprendi liderando operações de crédito, cobrança e experiência do cliente.</p>
+        <p>Investigo onde agentes de IA e automações podem melhorar processos, <span>sem perder a qualidade e a responsabilidade nas decisões.</span></p>
+        <p>Casos reais, pesquisa de mercado e métodos aplicados à operação.</p>
       </div>
       <div class="cta">
         <a class="btn pri" data-link="radar" href="https://radar.caioschultz.com.br/">Acompanhar o Radar <span class="ar" aria-hidden="true">→</span></a>
@@ -302,24 +301,24 @@
 <section class="band collections-case" id="caso-cobranca" aria-label="Case real de transformação em cobrança">
   <div class="wrap">
     <div class="head cc-head">
-      <div><p class="label">Case real · Crédito e cobrança</p><h2>Reduzir a inadimplência começa antes da cobrança.</h2></div>
-      <p class="lead">Uma operação que crescia 26% ao ano, sem ampliar a capacidade operacional. Redesenhei a jornada de pagamento, migrei a cobrança do telefone para o digital e segmentei a carteira por comportamento.</p>
+      <div><p class="label">Case real · Crédito e cobrança</p><h2>Reduzir o atraso começa antes da cobrança.</h2></div>
+      <p class="lead">O desafio era reduzir os atrasos sem depender de mais contatos. O ponto de partida foi entender as barreiras ao pagamento e redesenhar a jornada do cliente.</p>
     </div>
     <div class="cc-outcomes">
       <div class="cc-primary">
-        <span class="cc-kicker">Inadimplência no final do mês</span>
+        <span class="cc-kicker">Atraso no fechamento do mês</span>
         <div class="cc-before-after"><span><small>Fev/2016</small><b>22%</b></span><span aria-hidden="true">→</span><span><small>Ago/2017</small><b>5%</b></span></div>
         <p class="cc-extra"><strong>17 pontos percentuais a menos</strong><br>em 18 meses.</p>
       </div>
       <div class="cc-secondary">
         <div class="cc-minicard"><p>Atraso no vencimento</p><b>59% <span>→</span> 18%</b><small>41 pontos percentuais a menos</small></div>
-        <div class="cc-minicard"><p>ROI da área em dois anos</p><b>0,7 <span>→</span> 1,5</b><small>Evolução da rentabilidade</small></div>
+        <div class="cc-minicard"><p>ROI da área</p><b>0,7 <span>→</span> 1,2</b><small>No mesmo período de 18 meses</small></div>
         <div class="cc-minicard"><p>Crescimento anual da carteira</p><b>26%</b><small>Sem aumento da capacidade operacional</small></div>
       </div>
     </div>
     <div class="card cc-chart">
       <h3 class="cc-chart-title">Carteira em atraso no último dia do mês, etapa a etapa</h3>
-      <div class="cc-stage-chart" role="img" aria-label="Inadimplência no fechamento do mês: ponto de partida em fevereiro de 2016, 22%; etapa 1, após 3 meses, 15%; etapa 2, mais 3 meses, 9%; etapa 3, agosto de 2017, 5%.">
+      <div class="cc-stage-chart" role="img" aria-label="Atraso no fechamento do mês: ponto de partida em fevereiro de 2016, 22%; etapa 1, após 3 meses, 15%; etapa 2, mais 3 meses, 9%; etapa 3, agosto de 2017, 5%.">
         <div class="cc-stage"><div class="cc-stage-plot"><div class="cc-stage-bar" style="--bar-height:100%"><b>22%</b></div></div><div class="cc-stage-label"><strong>Ponto de<br>partida</strong><small>fev/2016</small></div></div>
         <div class="cc-stage"><div class="cc-stage-plot"><div class="cc-stage-bar" style="--bar-height:68.181818%"><b>15%</b></div></div><div class="cc-stage-label"><strong>Etapa 1</strong><small>3 meses</small></div></div>
         <div class="cc-stage"><div class="cc-stage-plot"><div class="cc-stage-bar" style="--bar-height:40.909091%"><b>9%</b></div></div><div class="cc-stage-label"><strong>Etapa 2</strong><small>mais 3 meses</small></div></div>
@@ -328,15 +327,14 @@
       <p class="cc-caption">Marcos operacionais. Indicadores da operação, com empresa anonimizada.</p>
     </div>
 
-    <div class="cc-digital"><div><p class="cc-phase">Transformação digital</p><h3>Do telefone ao digital, com inteligência de cobrança.</h3><p>WhatsApp, portal e autoatendimento combinados com filtros comportamentais. Para quem atrasava pontualmente ou por esquecimento, o foco passou a ser prevenir a reincidência — não insistir na cobrança.</p></div><div class="cc-digital-tags"><span>WhatsApp</span><span>Autoatendimento</span><span>Filtragem por comportamento</span></div></div>
     <details class="cc-details">
-      <summary><span><b>Conheça as cinco decisões por trás do resultado</b><small>Da prevenção à recuperação e rentabilidade.</small></span><i aria-hidden="true">+</i></summary>
+      <summary><span><b>Conheça as cinco decisões por trás do resultado</b><small>Pagamentos, digitalização, segmentação e rentabilidade.</small></span><i aria-hidden="true">+</i></summary>
       <div class="cc-decisions">
         <article><span class="cc-phase">01 · Primeiros 3 meses</span><h3>Prevenir antes de cobrar</h3><p>Identificamos que a falta de autorização para débito automático era uma causa importante de atraso. Redesenhamos a entrada dos novos negócios para cartão de crédito e criamos um programa de migração dos clientes existentes.</p><div class="cc-phase-result"><span>Vencimento <b>35%</b></span><span>Fechamento <b>15%</b></span></div></article>
         <article><span class="cc-phase">02 · Próximos 3 meses</span><h3>Remover barreiras ao pagamento</h3><p>Desenvolvemos uma API com o banco emissor para o recebimento de acordos, adicionamos o cartão de crédito ao boleto e eliminamos depósitos em conta, que geravam demora e erros de conciliação.</p><div class="cc-phase-result"><span>Vencimento <b>29%</b></span><span>Fechamento <b>9%</b></span></div></article>
-        <article><span class="cc-phase">03 · Segmentação até ago/2017</span><h3>Entender por que cada cliente atrasava</h3><p>Usamos a voz do cliente (VoC) para distinguir perfis e motivos de atraso. Para parte da carteira, ajustar o dia do vencimento era mais eficaz do que intensificar o contato. A cobrança passou a concentrar esforços nos casos que exigiam intervenção.</p><div class="cc-phase-result"><span>Vencimento <b>18%</b></span><span>Fechamento <b>5%</b></span></div></article>
-        <article><span class="cc-phase">04 · Transformação digital</span><h3>Da operação telefônica à jornada digital</h3><p>Implantamos WhatsApp e um portal de autoatendimento, migrando a operação de cobrança do telefone para o digital. A inteligência de filtragem diferenciava clientes que atrasavam pontualmente ou por esquecimento, direcionando um tratamento voltado à causa do atraso e à prevenção de recorrência.</p><div class="cc-phase-result"><span>Canal <b>Digital</b></span><span>Foco <b>Prevenção</b></span></div></article>
-        <article><span class="cc-phase">05 · ROI em dois anos</span><h3>Escalar a recuperação com rentabilidade</h3><p>A terceirização dos maiores atrasos e da carteira de clientes cancelados por inadimplência complementou a receita da área, elevando o ROI de 0,7 para 1,5 em dois anos, durante o crescimento da carteira sem ampliar a capacidade operacional.</p><div class="cc-phase-result"><span>ROI <b>0,7 → 1,5</b></span><span>Crescimento <b>26% a.a.</b></span></div></article>
+        <article><span class="cc-phase">03 · Em paralelo, nos primeiros 6 meses</span><h3>Da operação telefônica à jornada digital</h3><p>Migramos a cobrança do telefone para o digital, implantando WhatsApp e um portal de autoatendimento. A inteligência de filtragem diferenciava clientes que atrasavam pontualmente ou por esquecimento, direcionando um tratamento voltado à causa do atraso e à prevenção de recorrência.</p><div class="cc-phase-result"><span>Canal <b>Digital</b></span><span>Foco <b>Prevenção</b></span></div></article>
+        <article><span class="cc-phase">04 · Segmentação até ago/2017</span><h3>Entender por que cada cliente atrasava</h3><p>Usamos a voz do cliente (VoC) para distinguir perfis e motivos de atraso. Para parte da carteira, ajustar o dia do vencimento era mais eficaz do que intensificar o contato. A cobrança passou a concentrar esforços nos casos que exigiam intervenção.</p><div class="cc-phase-result"><span>Vencimento <b>18%</b></span><span>Fechamento <b>5%</b></span></div></article>
+        <article><span class="cc-phase">05 · Rentabilidade no período</span><h3>Escalar a recuperação com rentabilidade</h3><p>A terceirização dos maiores atrasos e da carteira de clientes cancelados por falta de pagamento complementou a receita da área. A operação ficou mais rentável enquanto a estratégia evoluía.</p></article>
       </div>
     </details>
     <div class="cc-quote"><span aria-hidden="true">“</span><div><h3>Entender a diferença entre estar inadimplente e ser um inadimplente é o que faz a diferença.</h3><p>Um atraso pontual pode exigir uma mudança de vencimento ou um lembrete, e não uma nova cobrança. Hoje, aplico a mesma lógica aos agentes de IA: entender a causa antes de automatizar a solução.</p></div></div>
@@ -373,7 +371,7 @@
   <div class="wrap">
     <div class="head">
       <div><p class="label">Trajetória</p><h2>Eu não comecei pela tecnologia. Comecei pela fila.</h2></div>
-      <p class="lead">Há quase 20 anos, meu trabalho é fazer operações funcionarem: crédito, cobrança, experiência do cliente e, hoje, jurídico. A tecnologia veio depois, como resposta a problemas que eu via todos os dias.</p>
+      <p class="lead">Há 20 anos, meu trabalho é fazer operações funcionarem: crédito, cobrança, experiência do cliente e, hoje, jurídico. A tecnologia veio depois, como resposta a problemas que eu via todos os dias.</p>
     </div>
 
     <article class="card personal-profile" aria-label="Sobre Caio Schultz">
@@ -404,8 +402,8 @@
 <section class="band" id="como">
   <div class="wrap">
     <div class="head">
-      <div><p class="label">Como ajudo</p><h2>Do diagnóstico à automação, com uma pessoa no comando</h2></div>
-      <p class="lead">Junto experiência na gestão de operações, método para atacar a causa do problema e capacidade de construir soluções com dados, código e IA.</p>
+      <div><p class="label">Áreas de atuação</p><h2>Estratégia, tecnologia e inteligência de dados</h2></div>
+      <p class="lead">Temas que atravessam minha experiência na gestão de operações e minha pesquisa sobre automação e IA.</p>
     </div>
     <div class="cols">
       <article class="card col">
@@ -434,7 +432,7 @@
 <section class="band alt" id="provas">
   <div class="wrap">
     <div class="head">
-      <div><p class="label">Estudos e Radar</p><h2>Prova, não promessa</h2></div>
+      <div><p class="label">Estudos e Radar</p><h2>Pesquisa aplicada à operação</h2></div>
       <p class="lead">Pesquisa de mercado, método e experimentos. Conteúdo aberto para quem quer aplicar IA com resultado e critério.</p>
     </div>
     <div class="bento">
