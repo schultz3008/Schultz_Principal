@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Caio Schultz · agentes de IA e automação</title>
+<title>Caio Schultz · IA em crédito, cobrança e jurídico</title>
 <meta name="description" content="Caio Schultz: agentes de IA, automação e melhoria contínua em crédito, cobrança e operações jurídicas. Da estratégia à execução, com evidências e revisão humana.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Caio Schultz · agentes de IA e automação">
+<meta property="og:title" content="Caio Schultz · IA em crédito, cobrança e jurídico">
 <meta property="og:description" content="IA aplicada a operações de crédito, cobrança e jurídico, com experiência, evidências e responsabilidade.">
 <link rel="canonical" href="https://caioschultz.com.br/">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -85,6 +85,12 @@
 
 /* cabeçalho de seção */
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+/* atalhos dos casos reais */
+.case-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:clamp(24px,3vw,36px)}
+.case-jump a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);background:#ffffff06;color:#d5e4e7;font-size:14.5px;font-weight:500;text-decoration:none}
+.case-jump a:hover{border-color:#3fd0c966;color:var(--ink)}
+.case-jump span{color:var(--dim)}
+@media(max-width:520px){.case-jump{gap:8px}.case-jump span{display:none}.case-jump a{min-height:38px;padding:7px 12px;font-size:13px}}
 @media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
 
 /* trajetória em três atos */
@@ -209,7 +215,7 @@
 @media(max-width:760px){.cc-outcomes,.cc-decisions{grid-template-columns:1fr}.cc-primary{padding:22px}.cc-before-after b{font-size:clamp(45px,12vw,72px)}.cc-secondary{grid-template-columns:1fr}.cc-minicard{padding:12px 14px;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.cc-minicard b{grid-column:2;grid-row:1/3;font-size:clamp(17px,4.4vw,21px)}.cc-minicard small{grid-column:1;grid-row:2}.cc-decisions{padding:0 12px 12px}.cc-decisions article{padding:15px}.cc-quote{padding:16px 12px}.cc-quote>span{display:none}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","knowsAbout":["Operações jurídicas","Legal Ops","Inteligência artificial","Automação de processos","Lean Six Sigma"],"sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Caio Schultz","url":"https://caioschultz.com.br/","jobTitle":"Gerente Sênior de Operações","knowsAbout":["Crédito e cobrança","Recuperação de crédito","Operações jurídicas","Legal Ops","Inteligência artificial","Automação de processos","Lean Six Sigma"],"sameAs":["https://www.linkedin.com/in/caioschultz/","https://radar.caioschultz.com.br/"]}
 </script>
 <style>
 /* Bloco de apresentação: mesma paleta, tipografia e linguagem visual dos cards. */
@@ -300,6 +306,7 @@
 
 <section class="band case" id="caso" aria-label="Um caso real de auditoria automatizada">
   <div class="wrap">
+    <nav class="case-jump" aria-label="Casos reais"><a href="#caso">Auditoria com IA</a><span aria-hidden="true">|</span><a href="#caso-cobranca">Transformação em cobrança</a></nav>
     <div class="head">
       <div><p class="label">Case real · Auditoria com IA</p><h2>De 30% a 100% de cobertura da auditoria de despesas.</h2></div>
       <p class="lead">A conferência deixou de depender de uma amostra manual e passou a cobrir todas as despesas, com revisão humana nas exceções.</p>
