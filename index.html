@@ -172,7 +172,6 @@
 .cc-minicard{padding:14px 18px;display:grid;gap:4px;min-width:0;border-right:1px solid var(--line)}.cc-minicard:last-child{border:0}
 .cc-minicard p{color:var(--mut);font-size:13px}
 .cc-minicard b{font:400 clamp(18px,1.7vw,22px)/1.1 var(--disp);letter-spacing:-.03em;color:#c9dade;white-space:nowrap}
-.cc-primary .cc-when{margin-top:10px;font-size:13px;color:var(--dim)!important;letter-spacing:.02em}
 .cc-minicard b span{color:var(--cyan);font-size:.7em}
 .cc-minicard small{font-size:12px;color:var(--mut)}
 .cc-chart{margin-top:18px;max-width:none;box-shadow:none;background:linear-gradient(160deg,var(--pan2),var(--pan));border:1px solid var(--line2)}
@@ -227,7 +226,7 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><i>CS</i>Caio Schultz</a>
     <nav class="menu" aria-label="Seções">
-      <a href="#caso-cobranca">Casos reais</a>
+      <a href="#caso">Casos reais</a>
       <a href="#trajetoria">Trajetória</a>
       <a href="#como">Áreas de atuação</a>
       <a href="#provas">Estudos e Radar</a>
@@ -236,7 +235,7 @@
     <details class="mob">
       <summary aria-label="Abrir menu">Menu</summary>
       <nav aria-label="Seções">
-        <a href="#caso-cobranca">Casos reais</a>
+        <a href="#caso">Casos reais</a>
         <a href="#trajetoria">Trajetória</a>
         <a href="#como">Áreas de atuação</a>
         <a href="#provas">Estudos e Radar</a>
@@ -299,6 +298,31 @@
   </div>
 </section>
 
+<section class="band case" id="caso" aria-label="Um caso real de auditoria automatizada">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Case real · Auditoria com IA</p><h2>De 30% a 100% de cobertura da auditoria de despesas.</h2></div>
+      <p class="lead">A conferência deixou de depender de uma amostra manual e passou a cobrir todas as despesas, com revisão humana nas exceções.</p>
+    </div>
+    <div class="ba">
+      <div class="side before">
+        <p class="tag">Antes</p>
+        <div class="kpi"><b>Uma semana</b><span>de conferência manual a cada ciclo de auditoria</span></div>
+        <div class="kpi"><b>30%</b><span>das despesas eram realmente conferidas</span></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="side after">
+        <p class="tag">Depois</p>
+        <div class="kpi"><b>Todo dia</b><span>a auditoria roda diariamente, sem esperar o ciclo</span></div>
+        <div class="kpi"><b>100%</b><span>das despesas são conferidas, com revisão humana nos casos duvidosos</span></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+    </div>
+    <p class="note">Auditoria das despesas cobradas por escritórios terceirizados numa operação jurídica. Sem nomes e sem valores, por confidencialidade. O indicador representa a proporção das despesas efetivamente conferidas, não a taxa de aprovação ou a acurácia das decisões. <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
 <section class="band collections-case" id="caso-cobranca" aria-label="Case real de transformação em cobrança">
   <div class="wrap">
     <div class="head cc-head">
@@ -310,7 +334,6 @@
         <span class="cc-kicker">Atraso no fechamento do mês</span>
         <div class="cc-before-after"><span><small>Ponto de partida</small><b>22%</b></span><span aria-hidden="true">→</span><span><small>18 meses depois</small><b>5%</b></span></div>
         <p class="cc-extra"><strong>17 pontos percentuais a menos</strong><br>em 18 meses.</p>
-        <p class="cc-when">Operação de fev/2016 a ago/2017</p>
       </div>
       <div class="cc-secondary">
         <div class="cc-minicard"><p>Atraso no vencimento</p><b>59% <span>→</span> 18%</b><small>41 pontos percentuais a menos</small></div>
@@ -340,32 +363,6 @@
       </div>
     </details>
     <div class="cc-quote"><span aria-hidden="true">“</span><div><h3>Entender a diferença entre estar inadimplente e ser um inadimplente é o que faz a diferença.</h3><p>Um atraso pontual pode exigir uma mudança de vencimento ou um lembrete, e não uma nova cobrança. Hoje, aplico a mesma lógica aos agentes de IA: entender a causa antes de automatizar a solução.</p></div></div>
-  </div>
-</section>
-
-
-<section class="band case" id="caso" aria-label="Um caso real de auditoria automatizada">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="label">Case real · Auditoria com IA</p><h2>De 30% a 100% de cobertura da auditoria de despesas.</h2></div>
-      <p class="lead">A conferência deixou de depender de uma amostra manual e passou a cobrir todas as despesas, com revisão humana nas exceções.</p>
-    </div>
-    <div class="ba">
-      <div class="side before">
-        <p class="tag">Antes</p>
-        <div class="kpi"><b>Uma semana</b><span>de conferência manual a cada ciclo de auditoria</span></div>
-        <div class="kpi"><b>30%</b><span>das despesas eram realmente conferidas</span></div>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="side after">
-        <p class="tag">Depois</p>
-        <div class="kpi"><b>Todo dia</b><span>a auditoria roda diariamente, sem esperar o ciclo</span></div>
-        <div class="kpi"><b>100%</b><span>das despesas são conferidas, com revisão humana nos casos duvidosos</span></div>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </div>
-    </div>
-    <p class="note">Auditoria das despesas cobradas por escritórios terceirizados numa operação jurídica. Sem nomes e sem valores, por confidencialidade. O indicador representa a proporção das despesas efetivamente conferidas, não a taxa de aprovação ou a acurácia das decisões. <a class="more" href="auditoria-com-ia/">Como eu faço auditoria com IA <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
